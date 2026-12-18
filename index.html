@@ -285,9 +285,9 @@ const money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',ma
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const dateLabel=s=>new Date(s+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'});
 const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
-const digitsOnly=v=>String(v??'').replace(/\\D/g,'');
+const digitsOnly=v=>String(v??'').replace(/\D/g,'');
 const parseCOP=v=>{const d=digitsOnly(v);return d?Number(d):0};
-const formatCOPInput=v=>{const d=digitsOnly(v).slice(0,12);return d?Number(d).toLocaleString('es-CO'):''};
+const formatCOPInput=v=>{const d=digitsOnly(v).slice(0,15);return d?d.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):''};
 function bindCOPInput(id){const el=$(id);if(!el)return;el.addEventListener('input',()=>{const pos=el.selectionStart;const before=el.value;const formatted=formatCOPInput(before);el.value=formatted;try{el.setSelectionRange(formatted.length,formatted.length)}catch(e){}});el.addEventListener('blur',()=>{el.value=formatCOPInput(el.value)})}
 
 const defaults=()=>({owner:'MI BÓVEDA',transactions:[],goals:[]});
