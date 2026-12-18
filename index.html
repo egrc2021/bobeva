@@ -55,7 +55,7 @@ input::placeholder{color:#667993}
 .segment button.active{background:#6daeff22;border-color:#76a9ff;color:var(--text)}
 .quick-amounts{display:flex;flex-wrap:wrap;gap:7px}.quick-amounts button{border:1px solid var(--line);background:#ffffff08;padding:7px 10px;border-radius:99px;color:#c7d6e9;font-size:12px}
 .nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#0c0b09ed;backdrop-filter:blur(18px);border-top:1px solid #2b3b54}
-.nav-inner{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.nav-inner{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
 .nav button{border:0;background:none;color:#8294ae;border-radius:13px;padding:7px 2px 6px;font-size:10px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:4px}
 .nav button .nav-icon{font-size:19px;line-height:1.1}.nav button.active{color:#f0cf7c;background:#d5aa4b19}
 .tab{display:none}.tab.active{display:block}
@@ -67,7 +67,14 @@ input::placeholder{color:#667993}
 .goal-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
 .goal-actions button{font-size:12px;padding:8px 10px}
 .transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #ffffff0c}
-.transaction:last-child{border-bottom:0}.receipt-preview{display:block;max-width:100%;max-height:190px;object-fit:contain;border:1px solid #80652f;border-radius:13px;margin-top:8px;background:#090807}.receipt-thumb{width:42px;height:42px;object-fit:cover;border-radius:10px;border:1px solid #80652f;cursor:pointer;flex:none}.receipt-open{border:0;background:none;padding:0}.tx-icon{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#ffffff0b;font-size:17px;flex:none}
+.transaction:last-child{border-bottom:0}.receipt-preview{display:block;max-width:100%;max-height:210px;overflow:hidden;border:1px solid #80652f;border-radius:13px;margin-top:8px;background:#090807;padding:9px;color:var(--muted);font-size:12px}
+.receipt-preview img{display:block;max-width:100%;max-height:190px;object-fit:contain;margin:auto;border-radius:8px}
+.quick-amounts{margin-top:8px}
+.quick-amounts button{border-color:#80652f;color:#f0d58c;background:linear-gradient(135deg,#211b10,#11100d)}
+.quick-amounts button:active{transform:scale(.97)}
+.nav-inner{grid-template-columns:repeat(6,minmax(0,1fr))}
+.nav button{font-size:9px;white-space:nowrap}
+@media(max-width:390px){.nav button{font-size:8px}.nav button .nav-icon{font-size:17px}}.receipt-thumb{width:42px;height:42px;object-fit:cover;border-radius:10px;border:1px solid #80652f;cursor:pointer;flex:none}.receipt-open{border:0;background:none;padding:0}.tx-icon{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#ffffff0b;font-size:17px;flex:none}
 .tx-main{min-width:0;flex:1}.tx-title{font-weight:700;overflow-wrap:anywhere}.tx-meta{font-size:11px;color:var(--muted);margin-top:3px}
 .tx-amount{font-weight:800;white-space:nowrap;font-size:13px}
 .empty{padding:20px 8px;text-align:center;color:var(--muted);font-size:13px}
@@ -168,13 +175,22 @@ input::placeholder{color:#667993}
       <h2>Registrar movimiento</h2>
       <div class="segment"><button id="expenseType" class="active" type="button">− Gasto</button><button id="incomeType" type="button">+ Ingreso</button></div>
       <form id="txForm">
-        <div class="field"><label for="txAmount">Cantidad (COP)</label><input id="txAmount" type="number" min="1" max="999999999999" step="1" placeholder="Ej. 25000" required inputmode="numeric"></div>
+        <div class="field"><label for="txAmount">Cantidad (COP)</label><input id="txAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej. 25.000" required aria-describedby="amountHelp">
+          <small class="notice" id="amountHelp">Escribe solo números: BÓVEDA añade automáticamente los puntos. Ejemplo: 25000 → 25.000 COP.</small>
+          <div class="quick-amounts" id="quickAmounts" aria-label="Cantidades rápidas">
+            <button type="button" data-amount="5000">$5 mil</button><button type="button" data-amount="10000">$10 mil</button><button type="button" data-amount="20000">$20 mil</button><button type="button" data-amount="50000">$50 mil</button><button type="button" data-amount="100000">$100 mil</button><button type="button" data-amount="500000">$500 mil</button><button type="button" data-amount="1000000">$1 millón</button>
+          </div></div>
         <div class="field"><label for="txNote">Descripción</label><input id="txNote" maxlength="70" placeholder="¿En qué fue el movimiento?" required></div>
         <div class="row">
           <div class="field"><label for="txCategory">Categoría</label><select id="txCategory"></select></div>
           <div class="field"><label for="txDate">Fecha</label><input id="txDate" type="date" required></div>
         </div>
-        <div class="field"><label for="txReceipt">Comprobante o foto (opcional)</label><input id="txReceipt" type="file" accept="image/*" capture="environment"><small class="notice">Puedes adjuntar una foto del recibo. Se optimiza para ocupar menos espacio.</small><img id="receiptPreview" class="receipt-preview hidden" alt="Vista previa del comprobante"></div>
+        <div class="field">
+          <label for="txReceipt">Adjuntar comprobante (opcional)</label>
+          <input id="txReceipt" type="file" accept="image/*,.pdf,application/pdf">
+          <small class="notice">Elige una imagen de tu galería/archivos o un PDF. No se abrirá directamente la cámara. Las imágenes se optimizan para ahorrar espacio.</small>
+          <div id="receiptPreview" class="receipt-preview hidden" aria-live="polite"></div>
+        </div>
         <button class="primary full" id="saveTx" type="submit">Guardar gasto</button>
       </form>
     </div>
@@ -192,8 +208,8 @@ input::placeholder{color:#667993}
       <form id="goalForm">
         <div class="field"><label for="goalName">¿Para qué estás ahorrando?</label><input id="goalName" maxlength="45" placeholder="Ej. Mi nueva bicicleta" required></div>
         <div class="row">
-          <div class="field"><label for="goalTarget">Objetivo (COP)</label><input id="goalTarget" type="number" min="1" step="1" placeholder="500000" required></div>
-          <div class="field"><label for="goalInitial">Ahorro inicial (COP)</label><input id="goalInitial" type="number" min="0" step="1" placeholder="0" value="0"></div>
+          <div class="field"><label for="goalTarget">Objetivo (COP)</label><input id="goalTarget" type="text" inputmode="numeric" placeholder="500.000" required></div>
+          <div class="field"><label for="goalInitial">Ahorro inicial (COP)</label><input id="goalInitial" type="text" inputmode="numeric" placeholder="0" value="0"></div>
         </div>
         <button class="primary full" type="submit">＋ Crear meta</button>
       </form>
@@ -211,6 +227,15 @@ input::placeholder{color:#667993}
     </div>
     <div class="panel section"><h2>Últimos 7 días</h2><div class="chart-wrap"><div class="chart" id="weekChart"></div></div><div class="filters"><span class="pill">● Ingresos</span><span class="pill">● Gastos</span></div></div>
     <div class="panel section"><h2>Gastos por categoría</h2><div id="categoryStats"></div></div>
+  </section>
+
+  <section id="tab-files" class="tab">
+    <div class="eyebrow">TUS DOCUMENTOS</div><h1 class="page-title">Comprobantes</h1>
+    <p class="subtitle">Fotos y archivos asociados a tus ingresos y gastos.</p>
+    <div class="panel section">
+      <div class="section-head"><h2>Archivo de comprobantes</h2><span class="pill" id="receiptCount">0 archivos</span></div>
+      <div id="receiptArchive"></div>
+    </div>
   </section>
 
   <section id="tab-settings" class="tab">
@@ -246,6 +271,7 @@ input::placeholder{color:#667993}
   <button data-tab="activity"><span class="nav-icon">⇄</span>Movimientos</button>
   <button data-tab="goals"><span class="nav-icon">◎</span>Metas</button>
   <button data-tab="insights"><span class="nav-icon">▥</span>Estadísticas</button>
+  <button data-tab="files"><span class="nav-icon">▧</span>Archivos</button>
   <button data-tab="settings"><span class="nav-icon">⚙</span>Ajustes</button>
  </div>
 </nav>
@@ -259,6 +285,11 @@ const money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',ma
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const dateLabel=s=>new Date(s+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'});
 const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+const digitsOnly=v=>String(v??'').replace(/\\D/g,'');
+const parseCOP=v=>{const d=digitsOnly(v);return d?Number(d):0};
+const formatCOPInput=v=>{const d=digitsOnly(v).slice(0,12);return d?Number(d).toLocaleString('es-CO'):''};
+function bindCOPInput(id){const el=$(id);if(!el)return;el.addEventListener('input',()=>{const pos=el.selectionStart;const before=el.value;const formatted=formatCOPInput(before);el.value=formatted;try{el.setSelectionRange(formatted.length,formatted.length)}catch(e){}});el.addEventListener('blur',()=>{el.value=formatCOPInput(el.value)})}
+
 const defaults=()=>({owner:'MI BÓVEDA',transactions:[],goals:[]});
 let data=load(),pinHash=safeGet(PINKEY),pinMode=pinHash?'enter':'create',pinEntry='',firstPin='',pinChanging=false,pinBusy=false,txType='out',txFilter='all',toastTimer;
 function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -312,22 +343,56 @@ function sums(){let inc=0,out=0;data.transactions.forEach(t=>{if(t.type==='in')i
 function renderHome(){const s=sums();$('balance').textContent=money(s.balance);$('incomeTotal').textContent=money(s.inc);$('expenseTotal').textContent=money(s.out);$('cardOwner').textContent=(data.owner||'MI BÓVEDA').toUpperCase();const now=new Date(),month=data.transactions.filter(t=>{const d=new Date(t.date+'T12:00:00');return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()});const mi=month.filter(t=>t.type==='in').reduce((a,t)=>a+t.amount,0),mo=month.filter(t=>t.type==='out').reduce((a,t)=>a+t.amount,0);$('monthBalance').textContent=money(mi-mo);$('monthCaption').textContent=`${money(mi)} ingresados · ${money(mo)} gastados este mes`;const active=data.goals.filter(g=>g.saved<g.target);$('goalCount').textContent=`${active.length} activas`;const hg=$('homeGoals');hg.innerHTML='';if(!data.goals.length)hg.innerHTML='<div class="empty">Todavía no tienes metas. Crea la primera.</div>';else data.goals.slice(0,2).forEach(g=>{const p=Math.min(100,Math.round(g.saved/g.target*100));const d=document.createElement('div');d.innerHTML=`<div class="goal-top"><div><div class="goal-title">${esc(g.name)}</div><div class="goal-meta">${money(g.saved)} de ${money(g.target)}</div></div><b class="green">${p}%</b></div><div class="progress"><span style="width:${p}%"></span></div>`;hg.append(d)});renderTransactions($('recentList'),data.transactions.slice().sort(sortTx).slice(0,4),false)}
 function sortTx(a,b){return b.date.localeCompare(a.date)||b.created-a.created}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderTransactions(root,rows,actions=true){root.innerHTML='';if(!rows.length){root.innerHTML='<div class="empty">Aún no hay movimientos registrados.</div>';return}rows.forEach(t=>{const div=document.createElement('div');div.className='transaction';const sign=t.type==='in'?'+':'−';div.innerHTML=`<div class="tx-icon">${t.type==='in'?'↙':'↗'}</div><div class="tx-main"><div class="tx-title">${esc(t.note)}</div><div class="tx-meta">${esc(t.category)} · ${dateLabel(t.date)}${t.receipt?' · 📎 Comprobante':''}</div></div>${t.receipt?`<button class="receipt-open" data-receipt="${t.id}" aria-label="Ver comprobante"><img class="receipt-thumb" src="${t.receipt}" alt="Comprobante"></button>`:''}<div class="tx-amount ${t.type==='in'?'green':'red'}">${sign}${money(t.amount)}</div>${actions?`<button class="icon-btn delete-tx" data-id="${t.id}" title="Eliminar" aria-label="Eliminar">×</button>`:''}`;root.append(div)})}
+function renderTransactions(root,rows,actions=true){root.innerHTML='';if(!rows.length){root.innerHTML='<div class="empty">Aún no hay movimientos registrados.</div>';return}rows.forEach(t=>{const div=document.createElement('div');div.className='transaction';const sign=t.type==='in'?'+':'−';div.innerHTML=`<div class="tx-icon">${t.type==='in'?'↙':'↗'}</div><div class="tx-main"><div class="tx-title">${esc(t.note)}</div><div class="tx-meta">${esc(t.category)} · ${dateLabel(t.date)}${t.receipt?' · 📎 Comprobante':''}</div></div>${t.receipt?`<button class="receipt-open" data-receipt="${t.id}" aria-label="Ver comprobante">${t.receiptMime==='application/pdf'?'<span class="receipt-thumb" style="display:grid;place-items:center;background:#251d10;color:#f0d58c">PDF</span>':`<img class="receipt-thumb" src="${t.receipt}" alt="Comprobante">`}</button>`:''}<div class="tx-amount ${t.type==='in'?'green':'red'}">${sign}${money(t.amount)}</div>${actions?`<button class="icon-btn delete-tx" data-id="${t.id}" title="Eliminar" aria-label="Eliminar">×</button>`:''}`;root.append(div)})}
 function categories(){const list=txType==='in'?['Trabajo','Ventas','Regalos','Mesada','Otros']:['Comida','Transporte','Entretenimiento','Compras','Estudio','Salud','Hogar','Otros'];$('txCategory').innerHTML=list.map(x=>`<option>${x}</option>`).join('')}
 function setType(t){txType=t;$('expenseType').classList.toggle('active',t==='out');$('incomeType').classList.toggle('active',t==='in');$('saveTx').textContent=t==='out'?'Guardar gasto':'Guardar ingreso';categories()}
 $('expenseType').onclick=()=>setType('out');$('incomeType').onclick=()=>setType('in');
 $('txDate').value=today();categories();
-$('txReceipt').addEventListener('change',async e=>{const f=e.target.files?.[0];$('txReceipt').dataset.compressed='';$('receiptPreview').classList.add('hidden');if(!f)return;if(!f.type.startsWith('image/')){toast('Selecciona una imagen.');e.target.value='';return}if(f.size>8*1024*1024){toast('La imagen debe pesar menos de 8 MB.');e.target.value='';return}try{const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(f)});const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=dataUrl});const scale=Math.min(1,1100/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const compressed=canvas.toDataURL('image/jpeg',.62);$('txReceipt').dataset.compressed=compressed;$('receiptPreview').src=compressed;$('receiptPreview').classList.remove('hidden')}catch(err){toast('No se pudo leer esa imagen.')}});
-$('txForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('txAmount').value),note=$('txNote').value.trim(),date=$('txDate').value;if(!Number.isSafeInteger(amount)||amount<=0||amount>999999999999){toast('Escribe una cantidad válida.');return}if(!note){toast('Escribe una descripción.');return}if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)){toast('Selecciona una fecha válida.');return}const receipt=$('txReceipt').dataset.compressed||'';data.transactions.push({id:uid(),type:txType,amount,note,category:$('txCategory').value,date,created:Date.now(),receipt});if(!save()){data.transactions.pop();return}$('txForm').reset();$('txReceipt').dataset.compressed='';$('receiptPreview').classList.add('hidden');$('txDate').value=today();setType(txType);renderAll();toast('Movimiento guardado')});
+['txAmount','goalTarget','goalInitial'].forEach(bindCOPInput);
+$('quickAmounts').addEventListener('click',e=>{const b=e.target.closest('button[data-amount]');if(!b)return;$('txAmount').value=formatCOPInput(b.dataset.amount);$('txAmount').focus()});
+
+$('txReceipt').addEventListener('change',async e=>{
+ const f=e.target.files?.[0];$('txReceipt').dataset.compressed='';$('txReceipt').dataset.mime='';$('txReceipt').dataset.filename='';$('receiptPreview').classList.add('hidden');$('receiptPreview').innerHTML='';
+ if(!f)return;
+ const readFile=file=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+ try{
+  if(f.type.startsWith('image/')){
+   if(f.size>10*1024*1024)throw Error('La imagen debe pesar menos de 10 MB.');
+   const dataUrl=await readFile(f);
+   const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=dataUrl});
+   const scale=Math.min(1,1300/Math.max(img.width,img.height));
+   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+   canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+   const compressed=canvas.toDataURL('image/jpeg',.68);
+   $('txReceipt').dataset.compressed=compressed;$('txReceipt').dataset.mime='image/jpeg';$('txReceipt').dataset.filename=f.name;
+   $('receiptPreview').innerHTML='<img alt="Vista previa del comprobante" src="'+compressed+'"><div>Imagen lista: '+esc(f.name)+'</div>';
+  }else if(f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf')){
+   if(f.size>2*1024*1024)throw Error('El PDF debe pesar máximo 2 MB para poder guardarlo en este navegador.');
+   const fileData=await readFile(f);$('txReceipt').dataset.compressed=fileData;$('txReceipt').dataset.mime='application/pdf';$('txReceipt').dataset.filename=f.name;
+   $('receiptPreview').innerHTML='<div style="font-size:28px">▤</div><strong>'+esc(f.name)+'</strong><div>PDF listo para adjuntar · '+(f.size/1024).toFixed(0)+' KB</div>';
+  }else{throw Error('Elige una imagen o un archivo PDF.')}
+  $('receiptPreview').classList.remove('hidden');
+ }catch(err){toast(err.message||'No se pudo leer el archivo.');e.target.value=''}
+});
+$('txForm').addEventListener('submit',e=>{e.preventDefault();const amount=parseCOP($('txAmount').value),note=$('txNote').value.trim(),date=$('txDate').value;if(!Number.isSafeInteger(amount)||amount<=0||amount>999999999999){toast('Escribe una cantidad válida.');return}if(!note){toast('Escribe una descripción.');return}if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)){toast('Selecciona una fecha válida.');return}const receipt=$('txReceipt').dataset.compressed||'',receiptMime=$('txReceipt').dataset.mime||'',receiptName=$('txReceipt').dataset.filename||'';data.transactions.push({id:uid(),type:txType,amount,note,category:$('txCategory').value,date,created:Date.now(),receipt,receiptMime,receiptName});if(!save()){data.transactions.pop();return}$('txForm').reset();$('txReceipt').dataset.compressed='';$('txReceipt').dataset.mime='';$('txReceipt').dataset.filename='';$('receiptPreview').innerHTML='';$('receiptPreview').classList.add('hidden');$('txDate').value=today();setType(txType);renderAll();toast('Movimiento guardado')});
 $('txFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;txFilter=b.dataset.filter;$('txFilters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderAll()});
-$('allTransactions').addEventListener('click',e=>{const receipt=e.target.closest('[data-receipt]');if(receipt){const tx=data.transactions.find(t=>t.id===receipt.dataset.receipt);if(tx?.receipt){const w=window.open();if(w){w.document.write('<title>Comprobante BÓVEDA</title><img style="max-width:100%;height:auto;display:block;margin:auto" src="'+tx.receipt+'">');w.document.close()}}return}const b=e.target.closest('.delete-tx');if(!b)return;if(confirm('¿Eliminar este movimiento?')){data.transactions=data.transactions.filter(t=>t.id!==b.dataset.id);save();renderAll();toast('Movimiento eliminado')}});
+$('allTransactions').addEventListener('click',e=>{const receipt=e.target.closest('[data-receipt]');if(receipt){const tx=data.transactions.find(t=>t.id===receipt.dataset.receipt);if(tx?.receipt){const w=window.open();if(w){if(tx.receiptMime==='application/pdf'){w.location.href=tx.receipt}else{w.document.write('<title>Comprobante BÓVEDA</title><img style="max-width:100%;height:auto;display:block;margin:auto" src="'+tx.receipt+'">');w.document.close()}}}return}const b=e.target.closest('.delete-tx');if(!b)return;if(confirm('¿Eliminar este movimiento?')){data.transactions=data.transactions.filter(t=>t.id!==b.dataset.id);save();renderAll();toast('Movimiento eliminado')}});
 function renderActivity(){const rows=data.transactions.slice().sort(sortTx).filter(t=>txFilter==='all'||t.type===txFilter);$('txCount').textContent=`${rows.length} registros`;renderTransactions($('allTransactions'),rows,true)}
+function renderReceiptArchive(){
+ const rows=data.transactions.filter(t=>t.receipt).slice().sort(sortTx);
+ $('receiptCount').textContent=`${rows.length} archivos`;
+ const root=$('receiptArchive');root.innerHTML='';
+ if(!rows.length){root.innerHTML='<div class="empty">Todavía no has adjuntado comprobantes. Al registrar un movimiento, puedes elegir una foto de tu galería o un PDF.</div>';return}
+ rows.forEach(t=>{const item=document.createElement('div');item.className='transaction';item.innerHTML=`<div class="tx-icon">${t.receiptMime==='application/pdf'?'▤':'▧'}</div><div class="tx-main"><div class="tx-title">${esc(t.receiptName||'Comprobante')}</div><div class="tx-meta">${esc(t.note)} · ${dateLabel(t.date)} · ${t.type==='in'?'Ingreso':'Gasto'}</div></div><button class="secondary receipt-open" data-receipt="${t.id}">Abrir</button>`;root.append(item)})
+}
+$('receiptArchive').addEventListener('click',e=>{const b=e.target.closest('[data-receipt]');if(!b)return;const tx=data.transactions.find(t=>t.id===b.dataset.receipt);if(!tx?.receipt)return;const w=window.open();if(w){if(tx.receiptMime==='application/pdf')w.location.href=tx.receipt;else{w.document.write('<title>Comprobante BÓVEDA</title><img style="max-width:100%;height:auto;display:block;margin:auto" src="'+tx.receipt+'">');w.document.close()}}});
+
 function renderGoals(){const root=$('goalsList');root.innerHTML='';$('goalsCountFull').textContent=`${data.goals.length} metas`;if(!data.goals.length){root.innerHTML='<div class="panel empty">Aún no tienes metas. Crea una arriba para empezar.</div>';return}data.goals.forEach(g=>{const p=Math.min(100,Math.round(g.saved/g.target*100)),done=g.saved>=g.target;const div=document.createElement('div');div.className='goal';div.innerHTML=`<div class="goal-top"><div><div class="goal-title">${esc(g.name)} ${done?'<span class="pill">COMPLETADA</span>':''}</div><div class="goal-meta">${money(g.saved)} ahorrados de ${money(g.target)}</div></div><b class="${done?'gold':'green'}">${p}%</b></div><div class="progress"><span style="width:${p}%"></span></div><div class="goal-meta">${done?'¡Objetivo alcanzado!':`Te faltan ${money(Math.max(0,g.target-g.saved))}`}</div><div class="goal-actions"><button class="primary add-money" data-id="${g.id}">＋ Añadir ahorro</button><button class="secondary remove-money" data-id="${g.id}">Retirar</button><button class="danger delete-goal" data-id="${g.id}">Eliminar</button></div>`;root.append(div)})}
-$('goalForm').addEventListener('submit',e=>{e.preventDefault();const target=Math.floor(Number($('goalTarget').value)),initial=Math.floor(Number($('goalInitial').value)||0),name=$('goalName').value.trim();if(!name||!Number.isSafeInteger(target)||target<=0||!Number.isSafeInteger(initial)||initial<0){toast('Revisa los datos de tu meta.');return}if(initial>sums().balance){toast('El ahorro inicial supera tu saldo disponible.');return}data.goals.push({id:uid(),name,target,saved:initial,created:Date.now()});if(!save()){data.goals.pop();return}$('goalForm').reset();$('goalInitial').value='0';renderAll();toast('¡Nueva meta creada!')});
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();const target=parseCOP($('goalTarget').value),initial=parseCOP($('goalInitial').value),name=$('goalName').value.trim();if(!name||!Number.isSafeInteger(target)||target<=0||!Number.isSafeInteger(initial)||initial<0){toast('Revisa los datos de tu meta.');return}if(initial>sums().balance){toast('El ahorro inicial supera tu saldo disponible.');return}data.goals.push({id:uid(),name,target,saved:initial,created:Date.now()});if(!save()){data.goals.pop();return}$('goalForm').reset();$('goalInitial').value='0';renderAll();toast('¡Nueva meta creada!')});
 $('goalsList').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const g=data.goals.find(x=>x.id===b.dataset.id);if(!g)return;if(b.classList.contains('delete-goal')){if(confirm(`¿Eliminar la meta "${g.name}"?`)){data.goals=data.goals.filter(x=>x.id!==g.id);save();renderAll()}return}const adding=b.classList.contains('add-money'),verb=adding?'añadir':'retirar',raw=prompt(`¿Cuánto deseas ${verb} ${adding?'a':'de'} "${g.name}"? (COP)`);if(raw===null)return;const amount=Math.floor(Number(raw));if(!Number.isSafeInteger(amount)||amount<=0){toast('Cantidad no válida.');return}if(!adding&&amount>g.saved){toast('No puedes retirar más de lo que has ahorrado en esta meta.');return}if(adding&&amount>sums().balance){toast('No tienes suficiente saldo disponible para asignar esa cantidad.');return}const oldSaved=g.saved;g.saved+=adding?amount:-amount;if(!save()){g.saved=oldSaved;return}renderAll();toast(adding?'Ahorro añadido':'Retiro registrado')});
 function renderInsights(){const s=sums();$('insBalance').textContent=money(s.balance);$('insSavings').textContent=money(data.goals.reduce((a,g)=>a+g.saved,0));$('insCount').textContent=data.transactions.length;$('insDone').textContent=data.goals.filter(g=>g.saved>=g.target).length;const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=todayKey(d);const rows=data.transactions.filter(t=>t.date===key);days.push({label:d.toLocaleDateString('es-CO',{weekday:'short'}).replace('.',''),inc:rows.filter(t=>t.type==='in').reduce((a,t)=>a+t.amount,0),out:rows.filter(t=>t.type==='out').reduce((a,t)=>a+t.amount,0)})}const max=Math.max(1,...days.flatMap(d=>[d.inc,d.out]));$('weekChart').innerHTML=days.map(d=>`<div class="bar-group"><div class="bar in" style="height:${Math.max(d.inc?3:0,d.inc/max*100)}%"></div><div class="bar out" style="height:${Math.max(d.out?3:0,d.out/max*100)}%"></div><span class="bar-label">${d.label}</span></div>`).join('');const totals={};data.transactions.filter(t=>t.type==='out').forEach(t=>totals[t.category]=(totals[t.category]||0)+t.amount);const entries=Object.entries(totals).sort((a,b)=>b[1]-a[1]);const total=entries.reduce((a,x)=>a+x[1],0);$('categoryStats').innerHTML=entries.length?entries.map(([name,val])=>`<div class="category-row"><div class="category-head"><span>${esc(name)}</span><span>${money(val)} · ${Math.round(val/total*100)}%</span></div><div class="mini-track"><span style="width:${val/total*100}%"></span></div></div>`).join(''):'<div class="empty">Todavía no hay gastos para analizar.</div>'}
 function todayKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function renderAll(){renderHome();renderActivity();renderGoals();renderInsights();$('ownerName').value=data.owner||''}
+function renderAll(){renderHome();renderActivity();renderGoals();renderInsights();renderReceiptArchive();$('ownerName').value=data.owner||''}
 $('saveProfile').onclick=()=>{const old=data.owner;data.owner=$('ownerName').value.trim()||'MI BÓVEDA';if(!save()){data.owner=old;return}renderAll();toast('Nombre actualizado')};
 function backup(){try{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='boveda-respaldo.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Respaldo descargado')}catch(e){toast('No se pudo crear el respaldo.')}}
 $('exportBtn').onclick=backup;$('backupBtn').onclick=backup;
