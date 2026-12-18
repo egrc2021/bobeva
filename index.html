@@ -2,405 +2,191 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090d19">
-<title>BÓVEDA SIGNATURE — Finanzas personales</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>BÓVEDA — Signature Finance</title>
 <style>
-:root{
-  color-scheme:dark;--bg:#080807;--panel:#15130f;--panel2:#211c12;--line:#4b3b1d;
-  --text:#f8f1df;--muted:#b6a98d;--blue:#d9b96e;--cyan:#f0d58c;--green:#b9d6a0;
-  --red:#e58c83;--gold:#e6bd64;--shadow:0 20px 55px #0009;
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
-}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}
-body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:radial-gradient(ellipse at 10% 0%,#4a3718 0,transparent 34%),radial-gradient(ellipse at 100% 70%,#30240f 0,transparent 32%),var(--bg)}
-button,input,select{font:inherit}button{cursor:pointer;color:inherit}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.hidden{display:none!important}.shell{max-width:1050px;margin:auto;padding:20px 16px 108px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.13em;font-size:15px}
-.brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#fff0b5,#bd9140 55%,#f7dfa0);display:grid;place-items:center;color:#171006;font-size:20px;box-shadow:0 8px 24px #68c9ef33}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.top-actions{display:flex;gap:8px}.icon-btn{border:1px solid var(--line);background:#ffffff08;border-radius:12px;width:42px;height:42px}
-.icon-btn:hover{background:#ffffff12}
-.page-title{font-size:24px;font-weight:800;letter-spacing:-.04em;margin:7px 0 4px}
-.subtitle{color:var(--muted);font-size:13px}
-.section{margin-top:22px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.section-head h2{font-size:15px;margin:0}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:750}
-.card{background:linear-gradient(145deg,#211b10,#11100d 72%);border:1px solid #594522;border-radius:24px;padding:19px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.bank-card{min-height:210px;background:linear-gradient(118deg,#090909 0%,#211b10 28%,#80602b 54%,#241d11 72%,#080808 100%);border:1px solid #d8b66a;border-radius:25px;padding:22px;box-shadow:0 22px 55px #000b, inset 0 1px 0 #fff4;position:relative;overflow:hidden}
-.bank-card:before{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff17;border-radius:50%;right:-85px;top:-115px;box-shadow:0 0 0 22px #ffffff08,0 0 0 46px #ffffff05}
-.bank-card:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:55px;bottom:-135px;background:#75c7e51a;filter:blur(3px)}
-.bank-card>*{position:relative;z-index:1}.card-head{display:flex;justify-content:space-between;align-items:center}
-.card-chip{width:37px;height:28px;border-radius:7px;border:1px solid #fff0b5;background:linear-gradient(135deg,#fff1bd,#b98c3e 55%,#f7dfa0);display:flex;align-items:center;justify-content:center;color:#e9e3c8;font-size:13px}
-.card-number{font-size:12px;letter-spacing:.25em;color:#f5e5bdc9;margin-top:22px;text-shadow:0 1px 5px #0008}
-.card-balance{font-size:clamp(28px,7vw,38px);font-weight:850;letter-spacing:-.045em;margin:5px 0 17px;overflow-wrap:anywhere}
-.card-bottom{display:flex;justify-content:space-between;align-items:end;gap:10px}.card-owner{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#f6e6c0}.card-type{font-size:10px;letter-spacing:.14em;color:#f2d58f}
-.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:13px}
-.stat{background:#ffffff08;border:1px solid var(--line);border-radius:17px;padding:14px;min-width:0}
-.stat .value{font-size:17px;font-weight:800;margin-top:6px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}.gold{color:var(--gold)}
-.grid{display:grid;grid-template-columns:1fr;gap:14px}
-.panel{background:#15130feb;border:1px solid var(--line);border-radius:20px;padding:17px;min-width:0}
-.panel h2{font-size:15px;margin:0 0 13px}
-.field{display:grid;gap:7px;margin:12px 0}.field label,.label{font-size:12px;color:var(--muted);font-weight:650}
-input,select{width:100%;padding:12px 13px;border-radius:12px;border:1px solid #344761;background:#0e0d0a;color:var(--text);min-width:0}
-input::placeholder{color:#667993}
-.primary,.secondary,.danger{border:0;border-radius:13px;padding:12px 15px;font-weight:750}
-.primary{background:linear-gradient(110deg,#fff0b2,#c99b48 48%,#f4d98f);color:#1b1408;box-shadow:0 8px 22px #5bbce533}
-.secondary{background:#ffffff0c;border:1px solid var(--line)}
-.danger{background:#ff71821c;color:#ffabb6;border:1px solid #9d4658}
-.full{width:100%}
-.segment{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.segment button{padding:11px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);color:var(--muted)}
-.segment button.active{background:#6daeff22;border-color:#76a9ff;color:var(--text)}
-.quick-amounts{display:flex;flex-wrap:wrap;gap:7px}.quick-amounts button{border:1px solid var(--line);background:#ffffff08;padding:7px 10px;border-radius:99px;color:#c7d6e9;font-size:12px}
-.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#0c0b09ed;backdrop-filter:blur(18px);border-top:1px solid #2b3b54}
-.nav-inner{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
-.nav button{border:0;background:none;color:#8294ae;border-radius:13px;padding:7px 2px 6px;font-size:10px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:4px}
-.nav button .nav-icon{font-size:19px;line-height:1.1}.nav button.active{color:#f0cf7c;background:#d5aa4b19}
-.tab{display:none}.tab.active{display:block}
-.progress{height:9px;background:#ffffff12;border-radius:99px;overflow:hidden;margin:12px 0 8px}
-.progress span{height:100%;display:block;background:linear-gradient(90deg,#73aaff,#63d8c8);border-radius:99px}
-.goal{padding:15px;border:1px solid var(--line);border-radius:17px;background:#ffffff06;margin:10px 0}
-.goal-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.goal-title{font-weight:800}.goal-meta{font-size:12px;color:var(--muted);margin-top:4px}
-.goal-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
-.goal-actions button{font-size:12px;padding:8px 10px}
-.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #ffffff0c}
-.transaction:last-child{border-bottom:0}.receipt-preview{display:block;max-width:100%;max-height:210px;overflow:hidden;border:1px solid #80652f;border-radius:13px;margin-top:8px;background:#090807;padding:9px;color:var(--muted);font-size:12px}
-.receipt-preview img{display:block;max-width:100%;max-height:190px;object-fit:contain;margin:auto;border-radius:8px}
-.quick-amounts{margin-top:8px}
-.quick-amounts button{border-color:#80652f;color:#f0d58c;background:linear-gradient(135deg,#211b10,#11100d)}
-.quick-amounts button:active{transform:scale(.97)}
-.nav-inner{grid-template-columns:repeat(6,minmax(0,1fr))}
-.nav button{font-size:9px;white-space:nowrap}
-@media(max-width:390px){.nav button{font-size:8px}.nav button .nav-icon{font-size:17px}}.receipt-thumb{width:42px;height:42px;object-fit:cover;border-radius:10px;border:1px solid #80652f;cursor:pointer;flex:none}.receipt-open{border:0;background:none;padding:0}.tx-icon{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#ffffff0b;font-size:17px;flex:none}
-.tx-main{min-width:0;flex:1}.tx-title{font-weight:700;overflow-wrap:anywhere}.tx-meta{font-size:11px;color:var(--muted);margin-top:3px}
-.tx-amount{font-weight:800;white-space:nowrap;font-size:13px}
-.empty{padding:20px 8px;text-align:center;color:var(--muted);font-size:13px}
-.pill{font-size:10px;padding:4px 8px;border-radius:99px;background:#ffffff0c;color:var(--muted)}
-.row{display:flex;gap:9px;align-items:center}.row>*{flex:1;min-width:0}
-.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.filters button{padding:7px 10px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--muted);font-size:12px}.filters button.active{color:var(--text);border-color:var(--gold);background:#d6ad5519}
-.chart{display:flex;align-items:end;gap:8px;height:150px;padding:12px 3px 0;border-bottom:1px solid var(--line)}
-.bar-group{flex:1;height:100%;display:flex;align-items:end;justify-content:center;gap:3px;position:relative}
-.bar{width:min(15px,42%);border-radius:5px 5px 2px 2px;min-height:2px}.bar.in{background:var(--green)}.bar.out{background:var(--red)}
-.bar-label{position:absolute;bottom:-22px;font-size:10px;color:var(--muted)}
-.chart-wrap{padding-bottom:24px}
-.category-row{margin:12px 0}.category-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:6px}.category-head span:last-child{color:var(--muted)}
-.mini-track{height:7px;border-radius:99px;background:#ffffff12;overflow:hidden}.mini-track span{height:100%;display:block;background:linear-gradient(90deg,#7baeff,#66d9cf);border-radius:99px}
-.notice{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
-.lock-screen{min-height:100dvh;display:grid;place-items:center;padding:24px 18px}
-.lock-card{width:100%;max-width:370px;background:linear-gradient(145deg,#211b10,#11100d);border:1px solid #8b6b32;border-radius:28px;padding:26px;box-shadow:var(--shadow);text-align:center}
-.lock-logo{width:66px;height:66px;border-radius:22px;margin:0 auto 17px;background:linear-gradient(145deg,#fff0b5,#bd9140 55%,#f7dfa0);color:#171006;display:grid;place-items:center;font-size:30px}
-.pin-dots{display:flex;justify-content:center;gap:13px;margin:20px 0 12px}.pin-dots i{width:14px;height:14px;border-radius:50%;border:1px solid #b89a5b;background:#17130c;transition:.16s}.pin-dots i.filled{background:linear-gradient(145deg,#fff0b5,#d3a64f);border-color:#f4d98f;box-shadow:0 0 13px #e2bd63a6}
-.pin-label{display:block;text-align:left;font-size:12px;color:var(--muted);margin:12px 0 7px}
-.pin-input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:-9999px!important}
-.pin-continue{margin-top:10px}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:270px;margin:20px auto 0}
-.keypad button{border:1px solid #5b4825;background:#ffffff08;border-radius:15px;aspect-ratio:1.5;font-size:21px;font-weight:700}
-.keypad button:active{background:#76a9ff30}.lock-error{min-height:20px;color:var(--red);font-size:12px}
-.modal-back{position:fixed;inset:0;z-index:30;background:#030813d9;display:grid;place-items:center;padding:18px}
-.modal{width:100%;max-width:420px;max-height:90dvh;overflow:auto;background:#121d30;border:1px solid #3a506e;border-radius:22px;padding:19px;box-shadow:var(--shadow)}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head h2{font-size:17px;margin:0}
-.toast{position:fixed;z-index:40;left:50%;bottom:95px;transform:translateX(-50%);background:#1c2e45;border:1px solid #5a8ebd;border-radius:13px;padding:11px 16px;box-shadow:var(--shadow);font-size:13px;max-width:calc(100% - 30px)}
-@media(min-width:760px){.shell{padding-top:28px}.grid.two{grid-template-columns:1.05fr .95fr}.dashboard-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.bank-card{min-height:230px}.nav{bottom:18px;left:50%;right:auto;transform:translateX(-50%);width:min(720px,calc(100% - 32px));border:1px solid #30425d;border-radius:20px;padding:8px 12px}.shell{padding-bottom:125px}.toast{bottom:105px}}
-@media(max-width:390px){.shell{padding-left:12px;padding-right:12px}.bank-card{padding:18px}.panel{padding:14px}.nav button{font-size:9px}}
+:root{--bg:#080808;--panel:#11110f;--panel2:#171713;--line:rgba(211,184,104,.23);--gold:#d8bd72;--gold2:#f1dfa1;--muted:#929087;--text:#f2f0e8;--green:#65c99a;--red:#e58a83;--radius:22px;--shadow:0 18px 55px #0008}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% -10%,#302716 0,transparent 34%),radial-gradient(ellipse at 100% 20%,#211b0d 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.hidden{display:none!important}.muted{color:var(--muted)}.gold{color:var(--gold)}.positive{color:var(--green)}.negative{color:var(--red)}.eyebrow{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#aaa58f;font-weight:750}.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400}.shell{max-width:1440px;margin:auto;padding:0 34px 112px}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090909eF;backdrop-filter:blur(18px);z-index:20;padding:0 max(24px,calc((100vw - 1372px)/2))}.brand{display:flex;align-items:center;gap:12px;letter-spacing:2px;font-weight:800}.brandmark{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#f3e2a4,#b08e3d);color:#15120a;display:grid;place-items:center;font:italic 26px Georgia;box-shadow:0 5px 22px #d5b65b30}.brand small{display:block;font-size:9px;letter-spacing:3px;color:var(--gold);font-weight:700;margin-top:2px}.top-actions{display:flex;align-items:center;gap:12px}.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#11110e;color:var(--gold2);display:grid;place-items:center;font-size:18px}.avatar{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:italic 24px Georgia}.crumb{padding:26px 0 10px;color:var(--muted);font-size:12px;letter-spacing:1.8px;text-transform:uppercase}.crumb b{color:var(--gold);font-weight:700}.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:8px 0 28px}.pagehead h1{font:400 clamp(34px,5vw,52px)/1.08 Georgia,serif;margin:8px 0}.pagehead p{color:var(--muted);margin:8px 0 0}.date-label{border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:#d9d2bc;background:#11110e}.grid{display:grid;gap:20px}.hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);align-items:stretch}.card{background:linear-gradient(145deg,#141410,#0e0e0c 70%);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:25px;min-width:0}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.card-head h2,.section-title{font:400 27px Georgia,serif;margin:4px 0}.card-head p{margin:4px 0;color:var(--muted)}.gold-link{border:0;background:none;color:var(--gold);padding:8px 0;font-weight:650}.gold-link:hover{color:var(--gold2)}.bank-card{position:relative;overflow:hidden;min-height:240px;border-radius:22px;padding:26px;background:linear-gradient(115deg,#3b3420,#17160f 55%,#292315);border:1px solid #bca35b99;box-shadow:0 22px 48px #0008,inset 0 1px #fff2;transform-style:preserve-3d;transition:transform .6s}.bank-card:before{content:"";position:absolute;width:390px;height:390px;border:1px solid #e2c97732;border-radius:50%;right:-100px;top:-170px;box-shadow:0 0 0 35px #d9bd7210,0 0 0 75px #d9bd7208}.bank-card:after{content:"";position:absolute;width:200px;height:200px;background:#d8bd7212;filter:blur(45px);right:20px;bottom:-100px}.bank-card.flipped{transform:rotateY(180deg)}.bank-front,.bank-back{position:relative;z-index:1;min-height:185px;display:flex;flex-direction:column;justify-content:space-between;backface-visibility:hidden}.bank-back{position:absolute;inset:26px;transform:rotateY(180deg);justify-content:center;gap:12px}.bank-brand{font:24px Georgia;letter-spacing:2px;color:#e6d39a}.bank-brand small{display:block;font:700 9px system-ui;letter-spacing:3px;margin-top:4px;color:#bda96e}.chip{width:43px;height:33px;border:1px solid #dfc77c;border-radius:9px;background:linear-gradient(135deg,#eddfa7,#ad9146);box-shadow:inset 0 0 0 2px #fff3}.card-number{font:clamp(17px,2.5vw,23px) Georgia;letter-spacing:3px;color:#e8d9a9;white-space:nowrap}.card-meta{display:flex;gap:50px;text-transform:uppercase;font-size:10px;letter-spacing:1.5px;color:#b9ad82}.card-meta strong{display:block;color:#f1e9d1;font-size:13px;letter-spacing:1px;margin-top:5px}.card-note{font-size:11px;color:#8c887c;margin:12px 0 0}.stats-grid{grid-template-columns:repeat(3,1fr);margin-top:20px}.stat{display:flex;align-items:center;gap:15px;padding:19px;border:1px solid #ffffff12;border-radius:17px;background:#141412}.stat-icon{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:#d8bd7217;color:var(--gold)}.stat-label{font-size:10px;letter-spacing:1.6px;color:#a9a391;text-transform:uppercase;font-weight:750}.stat-value{font:28px Georgia;margin-top:5px;overflow-wrap:anywhere}.stat-sub{font-size:11px;color:var(--muted)}.quick-row{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 26px}.btn{border:1px solid var(--line);border-radius:12px;background:#17160f;color:var(--gold2);padding:12px 17px;font-weight:650;transition:.2s}.btn:hover{background:#292315;border-color:#d8bd72}.btn.primary{background:linear-gradient(120deg,#f0dfa4,#c6a856);color:#171309;border:0;box-shadow:0 8px 24px #d4b65a22}.btn.danger{color:var(--red);border-color:#9d504955;background:#211313}.btn.ghost{background:transparent}.btn.small{padding:8px 12px;font-size:12px}.activity-empty{text-align:center;padding:30px 10px 20px}.empty-icon{width:60px;height:60px;border-radius:17px;border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 15px;color:var(--gold);font-size:25px;background:#d8bd7210}.activity-empty h3{font:26px Georgia;margin:8px}.activity-empty p{color:var(--muted);margin:6px}.section{margin-top:22px}.section-grid{grid-template-columns:1fr 1fr}.goal-empty{padding:24px 8px;text-align:center;color:var(--muted)}.goal-item{padding:15px 0;border-bottom:1px solid #ffffff12}.goal-top{display:flex;justify-content:space-between;gap:10px}.goal-title{font-weight:700}.progress{height:8px;border-radius:20px;background:#292820;overflow:hidden;margin:12px 0 8px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#a8883c,#f0d98b);border-radius:20px}.goal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:#0b0b0bf2;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px max(12px,calc((100vw - 900px)/2)) max(8px,env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:4px}.nav-btn{border:0;background:transparent;color:#85847d;min-width:65px;flex:1;padding:8px 4px;border-radius:13px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px}.nav-btn span:first-child{font-size:20px}.nav-btn.active{background:#d8bd7215;color:var(--gold2)}.view{display:none}.view.active{display:block;animation:fade .22s ease}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field label{font-size:12px;color:#bcb7a8;font-weight:650}.field input,.field select,.field textarea,.search{width:100%;background:#0c0c0b;color:var(--text);border:1px solid #4b4636;border-radius:11px;padding:13px 14px;min-width:0}.field textarea{min-height:82px;resize:vertical}.field input::placeholder,.field textarea::placeholder,.search::placeholder{color:#77756d}.field input[type=file]{padding:11px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.form-grid .wide{grid-column:1/-1}.table-wrap{overflow:auto;border:1px solid #ffffff12;border-radius:15px}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:14px 15px;border-bottom:1px solid #ffffff10}th{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#aaa58f;background:#171711}td{font-size:13px}tr:last-child td{border-bottom:0}.type-pill{font-size:10px;border-radius:30px;padding:5px 9px;background:#ffffff10}.filters{display:flex;gap:10px;flex-wrap:wrap}.filters>*{flex:1;min-width:140px}.empty-row{text-align:center;color:var(--muted);padding:28px}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.dayname{text-align:center;color:var(--muted);font-size:11px;padding:8px 0}.day{min-height:68px;border:1px solid #ffffff12;background:#151511;border-radius:10px;color:var(--text);padding:8px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}.day:hover,.day.selected{border-color:var(--gold);background:#2a2415}.day.today{box-shadow:inset 0 0 0 1px #d8bd7266}.day small{color:var(--muted)}.day-mark{font-size:9px;color:var(--green)}.bar-row{display:grid;grid-template-columns:100px 1fr auto;gap:12px;align-items:center;margin:15px 0}.bar-track{height:9px;border-radius:20px;background:#292820;overflow:hidden}.bar-track span{display:block;height:100%;background:linear-gradient(90deg,#9c7a34,#e4cc82)}.budget-row{padding:16px 0;border-bottom:1px solid #ffffff12}.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}.file-tile{border:1px solid #ffffff15;border-radius:14px;padding:10px;background:#141410;min-width:0}.file-tile img{width:100%;height:120px;object-fit:cover;border-radius:9px;background:#222}.file-tile .file-name{font-size:12px;overflow-wrap:anywhere;margin:8px 0}.notice{padding:13px 15px;border:1px solid var(--line);border-radius:12px;color:#b9b29e;background:#d8bd720c;font-size:12px}.modal-backdrop{position:fixed;inset:0;background:#000b;backdrop-filter:blur(7px);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(590px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#1b1a14,#0e0e0c);border:1px solid #b69b51a0;border-radius:22px;padding:23px;box-shadow:0 25px 90px #000c}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.modal-head h2{font:28px Georgia;margin:0}.close{border:1px solid var(--line);background:#17160f;color:var(--gold);border-radius:50%;width:36px;height:36px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px;flex-wrap:wrap}.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:100;background:#e9d697;color:#171309;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);transition:.25s;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.lockscreen{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 0,#352a14,#090909 60%);display:flex;align-items:center;justify-content:center;padding:20px}.lockbox{width:min(410px,100%);text-align:center;border:1px solid var(--line);border-radius:25px;background:#11110feF;padding:30px 25px;box-shadow:var(--shadow)}.lock-logo{width:70px;height:70px;margin:0 auto 18px;border-radius:20px;background:linear-gradient(135deg,#f2dfa0,#ad8d42);color:#171309;display:grid;place-items:center;font:italic 42px Georgia}.pin-dots{display:flex;justify-content:center;gap:14px;margin:22px}.pin-dot{width:13px;height:13px;border:1px solid #a79c7d;border-radius:50%}.pin-dot.filled{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px #d8bd7280}.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.pin-key{padding:14px;border:1px solid #ffffff20;border-radius:13px;background:#1b1b18;color:var(--text);font-size:20px;font-weight:700}.pin-key:active{background:#3a321e}.pin-error{color:var(--red);min-height:22px;font-size:12px}.smallprint{font-size:11px;color:var(--muted);margin-top:17px}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid #ffffff12}.switch{accent-color:#d8bd72;width:19px;height:19px}.footer-note{text-align:center;color:#77746b;font-size:10px;letter-spacing:1.5px;margin:30px 0 5px}.attachment-link{color:var(--gold);text-decoration:none}.mini{font-size:11px;color:var(--muted)}
+@media(max-width:800px){.shell{padding:0 17px 105px}.topbar{height:66px;padding:0 17px}.hero-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr}.stat{padding:15px}.section-grid{grid-template-columns:1fr}.pagehead{align-items:flex-start;flex-direction:column}.date-label{align-self:flex-start}.card{padding:19px}.bank-card{min-height:220px}.bank-front{min-height:165px}.bottom-nav{padding-left:5px;padding-right:5px}.nav-btn{min-width:0;font-size:9px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.calendar-grid{gap:4px}.day{min-height:53px;padding:5px;font-size:12px}.dayname{font-size:9px}.bar-row{grid-template-columns:75px 1fr auto}.crumb{padding-top:18px}}
+@media(min-width:801px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(850px,94vw);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}}
 </style>
 </head>
 <body>
-<section id="lockScreen" class="lock-screen">
-  <div class="lock-card">
-    <div class="lock-logo">✦</div>
-    <div class="eyebrow">ACCESO PRIVADO</div>
-    <h1 class="page-title" id="lockHeading">Crea tu código</h1>
-    <p class="subtitle" id="lockSub">La primera vez configura un PIN de 4 dígitos.</p>
-    <div class="pin-dots" id="pinDots" aria-label="Progreso del PIN"><i></i><i></i><i></i><i></i></div>
-    <label class="pin-label" for="pinInput">Introduce tu código de 4 dígitos</label>
-    <input id="pinInput" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-label="Código PIN de cuatro dígitos">
-    <button class="primary full pin-continue" id="pinContinue" type="button">Continuar</button>
-    <div class="lock-error" id="pinError" aria-live="polite"></div>
-    <div class="keypad" id="keypad"></div>
-    <p class="notice">Tu código y tus datos se guardan en este navegador. No compartas tu PIN.</p>
+<header class="topbar">
+ <div class="brand"><div class="brandmark">B</div><div>BÓVEDA<small>SIGNATURE FINANCE</small></div></div>
+ <div class="top-actions"><button class="icon-btn" title="Notificaciones" onclick="showToast('No tienes notificaciones nuevas')">♧</button><button class="icon-btn" title="Ajustes" onclick="navigate('settings')">⚙</button><div class="avatar">B</div></div>
+</header>
+
+<main class="shell">
+ <div class="crumb">VISTA GENERAL　/　<b id="crumbName">INICIO</b></div>
+
+ <section class="view active" id="view-home">
+  <div class="pagehead"><div><div class="eyebrow">TU ESPACIO FINANCIERO</div><h1 class="serif">Controla tu patrimonio.</h1><p>Una visión clara de tus movimientos, objetivos y progreso.</p></div><div class="date-label" id="todayLabel"></div></div>
+  <div class="hero-grid grid">
+   <div>
+    <div class="bank-card" id="bankCard" onclick="this.classList.toggle('flipped')" title="Toca para girar">
+     <div class="bank-front">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="bank-brand">◇ BÓVEDA<small>ULTIMATE SIGNATURE</small></div><div style="color:#d7bf7a;font-size:26px">≋</div></div>
+      <div class="chip"></div>
+      <div class="card-number">••••　••••　••••　<span id="cardLast">2026</span></div>
+      <div class="card-meta"><div>TITULAR<strong id="cardHolder">MI BÓVEDA</strong></div><div>CUENTA<strong>PERSONAL</strong></div><div>ESTADO<strong>ACTIVA</strong></div></div>
+     </div>
+     <div class="bank-back"><div class="eyebrow">BÓVEDA SIGNATURE</div><div style="height:36px;background:#070707;border-radius:5px"></div><p class="mini">Tarjeta ilustrativa para identificar tu espacio financiero. No es una tarjeta bancaria ni permite pagos.</p><strong class="gold">TU CONTROL. TU DECISIÓN.</strong></div>
+    </div>
+    <div class="card-note">♧ Tarjeta visual ilustrativa · Toca para voltear · No permite pagos reales</div>
+   </div>
+   <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="eyebrow">BALANCE DISPONIBLE</div><div class="serif" style="font-size:clamp(34px,5vw,48px);margin:10px 0" id="balance">$ 0</div><div class="muted" style="font-size:12px">Ingresos registrados menos gastos registrados</div>
+    <div style="height:1px;background:var(--line);margin:20px 0"></div>
+    <div style="display:flex;justify-content:space-between;gap:10px"><span class="muted">Movimientos este mes</span><strong id="monthCount">0</strong></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px"><span class="muted">Ahorro en metas</span><strong class="gold" id="goalTotal">$ 0</strong></div>
+    <button class="btn primary" style="margin-top:22px" onclick="openMovement()">＋ Registrar movimiento</button>
+   </div>
   </div>
-</section>
+  <div class="stats-grid grid">
+   <div class="stat"><div class="stat-icon positive">↙</div><div><div class="stat-label">INGRESOS DEL MES</div><div class="stat-value" id="incomeMonth">$ 0</div><div class="stat-sub">Datos registrados</div></div></div>
+   <div class="stat"><div class="stat-icon negative">↗</div><div><div class="stat-label">GASTOS DEL MES</div><div class="stat-value" id="expenseMonth">$ 0</div><div class="stat-sub">Datos registrados</div></div></div>
+   <div class="stat"><div class="stat-icon">◎</div><div><div class="stat-label">AHORRO TOTAL</div><div class="stat-value" id="savingsTotal">$ 0</div><div class="stat-sub">En tus metas activas</div></div></div>
+  </div>
+  <div class="quick-row"><button class="btn" onclick="navigate('budgets')">Presupuestos　›</button><button class="btn" onclick="navigate('calendar')">Calendario　›</button><button class="btn" onclick="navigate('stats')">Ver estadísticas　›</button></div>
+  <div class="section-grid grid">
+   <div class="card"><div class="card-head"><div><div class="eyebrow">TU ACTIVIDAD</div><h2>Movimientos recientes</h2></div><button class="gold-link" onclick="navigate('movements')">Ver todos　›</button></div><div id="recentList"></div></div>
+   <div class="card"><div class="card-head"><div><div class="eyebrow">MIRA HACIA ADELANTE</div><h2>Tus metas</h2></div><button class="icon-btn" onclick="openGoal()" aria-label="Crear meta">＋</button></div><div id="homeGoals"></div></div>
+  </div>
+  <div class="footer-note">◈　TU INFORMACIÓN PERMANECE EN ESTE DISPOSITIVO　✦　DISEÑADO PARA TU TRANQUILIDAD</div>
+ </section>
 
-<main id="app" class="shell hidden">
-  <header class="topbar">
-    <div class="brand"><span class="brand-mark">✦</span><span>BÓVEDA <small style="color:var(--gold);font-size:9px;letter-spacing:.2em;vertical-align:middle">SIGNATURE</small></span></div>
-    <div class="top-actions">
-      <button class="icon-btn" id="exportBtn" aria-label="Exportar respaldo" title="Exportar respaldo">⇩</button>
-      <button class="icon-btn" id="lockBtn" aria-label="Bloquear bóveda" title="Bloquear">⌑</button>
-    </div>
-  </header>
+ <section class="view" id="view-movements">
+  <div class="pagehead"><div><div class="eyebrow">REGISTRO Y CONTROL</div><h1>Movimientos</h1><p>Consulta, organiza y administra tus ingresos y gastos.</p></div><button class="btn primary" onclick="openMovement()">＋ Nuevo movimiento</button></div>
+  <div class="card">
+   <div class="toolbar filters"><input class="search" id="movementSearch" placeholder="Buscar por concepto o categoría..." oninput="renderMovements()"><select class="search" id="movementType" onchange="renderMovements()"><option value="all">Todos los tipos</option><option value="income">Ingresos</option><option value="expense">Gastos</option></select><select class="search" id="movementMonth" onchange="renderMovements()"><option value="all">Todos los meses</option></select></div>
+   <div class="table-wrap"><table><thead><tr><th>Concepto</th><th>Fecha</th><th>Categoría</th><th>Tipo</th><th>Importe</th><th>Acciones</th></tr></thead><tbody id="movementRows"></tbody></table></div>
+  </div>
+ </section>
 
-  <section id="tab-home" class="tab active">
-    <div class="eyebrow">TU RESUMEN FINANCIERO</div>
-    <h1 class="page-title">Tu dinero, bajo control.</h1>
-    <p class="subtitle" id="todayLabel"></p>
-    <div class="dashboard-grid section">
-      <div>
-        <div class="bank-card">
-          <div class="card-head"><span class="eyebrow" style="color:#f2d99b;letter-spacing:.22em">BÓVEDA · SIGNATURE</span><span class="card-chip">▦</span></div>
-          <div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</div>
-          <div class="eyebrow" style="margin-top:17px;color:#c4d8ec">SALDO DISPONIBLE · COP</div>
-          <div class="card-balance" id="balance">$ 0</div>
-          <div class="card-bottom"><div><div class="card-owner" id="cardOwner">MI BÓVEDA</div><div class="eyebrow" style="margin-top:4px;color:#9fb8d1">CUENTA PERSONAL</div></div><div class="card-type">✦ PRIVATE · GOLD</div></div>
-        </div>
-        <div class="stat-grid">
-          <div class="stat"><div class="eyebrow">Ingresos</div><div class="value green" id="incomeTotal">$0</div></div>
-          <div class="stat"><div class="eyebrow">Gastos</div><div class="value red" id="expenseTotal">$0</div></div>
-        </div>
-      </div>
-      <div class="panel">
-        <h2>Balance del mes</h2>
-        <div class="eyebrow">RESULTADO NETO</div>
-        <div class="page-title" id="monthBalance">$0</div>
-        <p class="subtitle" id="monthCaption">Ingresos menos gastos del mes actual.</p>
-        <div class="section">
-          <div class="section-head"><h2>Metas de ahorro</h2><span class="pill" id="goalCount">0 metas</span></div>
-          <div id="homeGoals"></div>
-          <button class="secondary full" onclick="showTab('goals')">Ver mis metas →</button>
-        </div>
-      </div>
-    </div>
-    <div class="section panel">
-      <div class="section-head"><h2>Movimientos recientes</h2><button class="secondary" onclick="showTab('activity')">Ver todos</button></div>
-      <div id="recentList"></div>
-    </div>
-  </section>
+ <section class="view" id="view-goals">
+  <div class="pagehead"><div><div class="eyebrow">CONSTRUYE TUS PLANES</div><h1>Metas de ahorro</h1><p>Ahorra poco a poco y sigue tu progreso.</p></div><button class="btn primary" onclick="openGoal()">＋ Nueva meta</button></div>
+  <div class="card"><div class="card-head"><div><div class="eyebrow">TU PROGRESO</div><h2>Objetivos personales</h2></div><span class="type-pill" id="goalCount">0 metas</span></div><div id="goalsList"></div></div>
+ </section>
 
-  <section id="tab-activity" class="tab">
-    <div class="eyebrow">ENTRADAS Y SALIDAS</div><h1 class="page-title">Movimientos</h1><p class="subtitle">Todo lo que entra y sale de tu bóveda.</p>
-    <div class="panel section">
-      <h2>Registrar movimiento</h2>
-      <div class="segment"><button id="expenseType" class="active" type="button">− Gasto</button><button id="incomeType" type="button">+ Ingreso</button></div>
-      <form id="txForm">
-        <div class="field"><label for="txAmount">Cantidad (COP)</label><input id="txAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej. 25.000" required aria-describedby="amountHelp">
-          <small class="notice" id="amountHelp">Escribe solo números: BÓVEDA añade automáticamente los puntos. Ejemplo: 25000 → 25.000 COP.</small>
-          <div class="quick-amounts" id="quickAmounts" aria-label="Cantidades rápidas">
-            <button type="button" data-amount="5000">$5 mil</button><button type="button" data-amount="10000">$10 mil</button><button type="button" data-amount="20000">$20 mil</button><button type="button" data-amount="50000">$50 mil</button><button type="button" data-amount="100000">$100 mil</button><button type="button" data-amount="500000">$500 mil</button><button type="button" data-amount="1000000">$1 millón</button>
-          </div></div>
-        <div class="field"><label for="txNote">Descripción</label><input id="txNote" maxlength="70" placeholder="¿En qué fue el movimiento?" required></div>
-        <div class="row">
-          <div class="field"><label for="txCategory">Categoría</label><select id="txCategory"></select></div>
-          <div class="field"><label for="txDate">Fecha</label><input id="txDate" type="date" required></div>
-        </div>
-        <div class="field">
-          <label for="txReceipt">Adjuntar comprobante (opcional)</label>
-          <input id="txReceipt" type="file" accept="image/*,.pdf,application/pdf">
-          <small class="notice">Elige una imagen de tu galería/archivos o un PDF. No se abrirá directamente la cámara. Las imágenes se optimizan para ahorrar espacio.</small>
-          <div id="receiptPreview" class="receipt-preview hidden" aria-live="polite"></div>
-        </div>
-        <button class="primary full" id="saveTx" type="submit">Guardar gasto</button>
-      </form>
-    </div>
-    <div class="panel section">
-      <div class="section-head"><h2>Historial completo</h2><span class="pill" id="txCount">0 registros</span></div>
-      <div class="filters" id="txFilters"><button class="active" data-filter="all">Todos</button><button data-filter="in">Ingresos</button><button data-filter="out">Gastos</button></div>
-      <div id="allTransactions"></div>
-    </div>
-  </section>
+ <section class="view" id="view-stats">
+  <div class="pagehead"><div><div class="eyebrow">ANÁLISIS FINANCIERO</div><h1>Estadísticas</h1><p>Comprende cómo se distribuyen tus movimientos.</p></div><select class="date-label" id="statsPeriod" onchange="renderStats()"><option value="month">Este mes</option><option value="year">Este año</option><option value="all">Todo el tiempo</option></select></div>
+  <div class="stats-grid grid"><div class="stat"><div><div class="stat-label">INGRESOS</div><div class="stat-value positive" id="statsIncome">$ 0</div></div></div><div class="stat"><div><div class="stat-label">GASTOS</div><div class="stat-value negative" id="statsExpense">$ 0</div></div></div><div class="stat"><div><div class="stat-label">DIFERENCIA</div><div class="stat-value" id="statsNet">$ 0</div></div></div></div>
+  <div class="section-grid grid section"><div class="card"><div class="eyebrow">DISTRIBUCIÓN</div><h2 class="section-title">Gastos por categoría</h2><div id="categoryStats"></div></div><div class="card"><div class="eyebrow">EVOLUCIÓN</div><h2 class="section-title">Últimos seis meses</h2><div id="monthlyStats"></div></div></div>
+ </section>
 
-  <section id="tab-goals" class="tab">
-    <div class="eyebrow">CONSTRUYE TUS PLANES</div><h1 class="page-title">Metas de ahorro</h1><p class="subtitle">Ahorra poco a poco y sigue tu progreso.</p>
-    <div class="panel section">
-      <h2>Crear una nueva meta</h2>
-      <form id="goalForm">
-        <div class="field"><label for="goalName">¿Para qué estás ahorrando?</label><input id="goalName" maxlength="45" placeholder="Ej. Mi nueva bicicleta" required></div>
-        <div class="row">
-          <div class="field"><label for="goalTarget">Objetivo (COP)</label><input id="goalTarget" type="text" inputmode="numeric" placeholder="500.000" required></div>
-          <div class="field"><label for="goalInitial">Ahorro inicial (COP)</label><input id="goalInitial" type="text" inputmode="numeric" placeholder="0" value="0"></div>
-        </div>
-        <button class="primary full" type="submit">＋ Crear meta</button>
-      </form>
-    </div>
-    <div class="section"><div class="section-head"><h2>Tus objetivos</h2><span class="pill" id="goalsCountFull">0 metas</span></div><div id="goalsList"></div></div>
-  </section>
+ <section class="view" id="view-files">
+  <div class="pagehead"><div><div class="eyebrow">DOCUMENTACIÓN PERSONAL</div><h1>Archivos</h1><p>Guarda comprobantes, recibos e imágenes relacionados con tus movimientos.</p></div><button class="btn primary" onclick="document.getElementById('libraryUpload').click()">＋ Subir archivos</button></div>
+  <div class="card"><div class="notice">Selecciona archivos desde la carpeta de tu dispositivo. Esta función no abre la cámara. Los archivos se guardan localmente en este navegador.</div><input id="libraryUpload" class="hidden" type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt" multiple onchange="uploadLibrary(this.files)"><div class="file-grid section" id="fileLibrary"></div></div>
+ </section>
 
-  <section id="tab-insights" class="tab">
-    <div class="eyebrow">CONOCE TUS HÁBITOS</div><h1 class="page-title">Estadísticas</h1><p class="subtitle">Una mirada clara a tus finanzas.</p>
-    <div class="stat-grid section">
-      <div class="stat"><div class="eyebrow">Saldo actual</div><div class="value blue" id="insBalance">$0</div></div>
-      <div class="stat"><div class="eyebrow">Ahorro acumulado</div><div class="value green" id="insSavings">$0</div></div>
-      <div class="stat"><div class="eyebrow">Movimientos</div><div class="value" id="insCount">0</div></div>
-      <div class="stat"><div class="eyebrow">Metas cumplidas</div><div class="value gold" id="insDone">0</div></div>
-    </div>
-    <div class="panel section"><h2>Últimos 7 días</h2><div class="chart-wrap"><div class="chart" id="weekChart"></div></div><div class="filters"><span class="pill">● Ingresos</span><span class="pill">● Gastos</span></div></div>
-    <div class="panel section"><h2>Gastos por categoría</h2><div id="categoryStats"></div></div>
-  </section>
+ <section class="view" id="view-calendar">
+  <div class="pagehead"><div><div class="eyebrow">PLANIFICACIÓN</div><h1>Calendario financiero</h1><p>Consulta tus movimientos por fecha.</p></div></div>
+  <div class="card"><div class="calendar-head"><button class="btn small" onclick="changeCalendar(-1)">‹ Anterior</button><h2 class="section-title" id="calendarTitle"></h2><button class="btn small" onclick="changeCalendar(1)">Siguiente ›</button></div><div class="calendar-grid" id="calendarGrid"></div><div class="section" id="selectedDay"><p class="muted">Selecciona un día para consultar tus movimientos.</p></div></div>
+ </section>
 
-  <section id="tab-files" class="tab">
-    <div class="eyebrow">TUS DOCUMENTOS</div><h1 class="page-title">Comprobantes</h1>
-    <p class="subtitle">Fotos y archivos asociados a tus ingresos y gastos.</p>
-    <div class="panel section">
-      <div class="section-head"><h2>Archivo de comprobantes</h2><span class="pill" id="receiptCount">0 archivos</span></div>
-      <div id="receiptArchive"></div>
-    </div>
-  </section>
+ <section class="view" id="view-budgets">
+  <div class="pagehead"><div><div class="eyebrow">PLANIFICA CON CLARIDAD</div><h1>Presupuestos</h1><p>Define límites de gasto por categoría y revisa tu avance.</p></div><button class="btn primary" onclick="openBudget()">＋ Crear presupuesto</button></div>
+  <div class="card"><div class="eyebrow">CONTROL MENSUAL</div><h2 class="section-title">Tus presupuestos</h2><div id="budgetsList"></div></div>
+ </section>
 
-  <section id="tab-settings" class="tab">
-    <div class="eyebrow">PERSONALIZA TU ESPACIO</div><h1 class="page-title">Ajustes</h1><p class="subtitle">Configura y protege tu bóveda.</p>
-    <div class="panel section">
-      <h2>Perfil de la bóveda</h2>
-      <div class="field"><label for="ownerName">Nombre que aparece en tu tarjeta</label><input id="ownerName" maxlength="28" placeholder="Mi bóveda"></div>
-      <button class="primary full" id="saveProfile">Guardar nombre</button>
-    </div>
-    <div class="panel section">
-      <h2>Seguridad</h2>
-      <p class="subtitle" style="margin-bottom:12px">Puedes cambiar tu PIN de acceso. La bóveda se bloquea cada vez que sales de ella.</p>
-      <button class="secondary full" id="changePin">Cambiar código PIN</button>
-    </div>
-    <div class="panel section">
-      <h2>Respaldo de datos</h2>
-      <p class="subtitle" style="margin-bottom:12px">Exporta un archivo JSON para conservar tus movimientos y metas. Guárdalo en un lugar privado.</p>
-      <button class="secondary full" id="backupBtn">⇩ Descargar respaldo</button>
-      <div class="field"><label for="restoreFile">Restaurar un respaldo JSON</label><input id="restoreFile" type="file" accept="application/json,.json"></div>
-    </div>
-    <div class="panel section">
-      <h2>Zona de cuidado</h2>
-      <p class="subtitle" style="margin-bottom:12px">Estas acciones son permanentes. Exporta un respaldo antes de continuar.</p>
-      <button class="danger full" id="deleteAll">Borrar todos los movimientos y metas</button>
-    </div>
-    <p class="notice">Bóveda es una herramienta personal de organización. Los datos se almacenan localmente en este navegador; borrar los datos del navegador puede eliminarlos. El PIN es una barrera de acceso de esta app, no sustituye la seguridad de un banco ni cifra los datos almacenados.</p>
-  </section>
+ <section class="view" id="view-settings">
+  <div class="pagehead"><div><div class="eyebrow">PERSONALIZACIÓN Y SEGURIDAD</div><h1>Ajustes</h1><p>Configura tu espacio BÓVEDA y administra tus copias de seguridad.</p></div></div>
+  <div class="section-grid grid">
+   <div class="card"><div class="eyebrow">PERFIL</div><h2 class="section-title">Tu identidad</h2><div class="field section"><label>Nombre que aparece en tu tarjeta</label><input id="profileName" maxlength="24" placeholder="Mi Bóveda"></div><button class="btn primary section" onclick="saveProfile()">Guardar nombre</button><div class="settings-row"><span>Mostrar tarjeta ilustrativa</span><span class="muted">Activa</span></div></div>
+   <div class="card"><div class="eyebrow">DATOS Y RESPALDO</div><h2 class="section-title">Copia de seguridad</h2><p class="muted">Exporta tus movimientos, metas y presupuestos para conservar una copia.</p><div class="quick-row"><button class="btn primary" onclick="exportBackup()">Exportar copia JSON</button><button class="btn" onclick="document.getElementById('restoreInput').click()">Importar copia</button><input id="restoreInput" class="hidden" type="file" accept="application/json,.json" onchange="importBackup(this.files[0])"></div><div class="notice">La información se almacena en este navegador. Si borras sus datos, cambias de dispositivo o navegador, podrías perderla. Exporta copias periódicamente.</div></div>
+  </div>
+  <div class="card section"><div class="eyebrow">ACCESO PRIVADO</div><h2 class="section-title">Código de acceso</h2><p class="muted">Puedes cambiar el PIN local de cuatro dígitos.</p><button class="btn" onclick="startPinChange()">Cambiar PIN</button><div class="settings-row"><span>Bloquear BÓVEDA ahora</span><button class="btn small" onclick="lockApp()">Bloquear</button></div><div class="notice">El PIN es una barrera de acceso local, no cifrado bancario. No guardes aquí contraseñas, datos de tarjetas reales ni información extremadamente sensible.</div></div>
+  <div class="card section"><div class="eyebrow">MANTENIMIENTO</div><h2 class="section-title">Restablecer aplicación</h2><p class="muted">Elimina los datos locales de esta BÓVEDA. Esta acción no se puede deshacer.</p><button class="btn danger" onclick="confirmReset()">Restablecer todos los datos</button></div>
+ </section>
 </main>
 
-<nav id="bottomNav" class="nav hidden" aria-label="Navegación principal">
- <div class="nav-inner">
-  <button class="active" data-tab="home"><span class="nav-icon">⌂</span>Inicio</button>
-  <button data-tab="activity"><span class="nav-icon">⇄</span>Movimientos</button>
-  <button data-tab="goals"><span class="nav-icon">◎</span>Metas</button>
-  <button data-tab="insights"><span class="nav-icon">▥</span>Estadísticas</button>
-  <button data-tab="files"><span class="nav-icon">▧</span>Archivos</button>
-  <button data-tab="settings"><span class="nav-icon">⚙</span>Ajustes</button>
- </div>
+<nav class="bottom-nav" aria-label="Navegación principal">
+ <button class="nav-btn active" data-view="home" onclick="navigate('home')"><span>⌂</span>Inicio</button>
+ <button class="nav-btn" data-view="movements" onclick="navigate('movements')"><span>▦</span>Movimientos</button>
+ <button class="nav-btn" data-view="goals" onclick="navigate('goals')"><span>◎</span>Metas</button>
+ <button class="nav-btn" data-view="stats" onclick="navigate('stats')"><span>▥</span>Estadísticas</button>
+ <button class="nav-btn" data-view="files" onclick="navigate('files')"><span>▤</span>Archivos</button>
+ <button class="nav-btn" data-view="settings" onclick="navigate('settings')"><span>⚙</span>Ajustes</button>
 </nav>
-<div id="modalRoot"></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Nuevo registro</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="lockscreen" id="lockscreen"><div class="lockbox"><div class="lock-logo">B</div><div class="eyebrow">ACCESO PRIVADO</div><h1 class="serif" id="lockTitle" style="font-size:32px;margin:9px 0">Bienvenido a BÓVEDA</h1><p class="muted" id="lockMessage">Crea un PIN de cuatro dígitos para proteger el acceso local.</p><div class="pin-dots" id="pinDots"><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i><i class="pin-dot"></i></div><div class="pin-error" id="pinError"></div><div class="pin-pad" id="pinPad"></div><div class="smallprint">Tus datos se guardan en este navegador. Mantén una copia de seguridad.</div></div></div>
 
 <script>
-(()=>{'use strict';
+"use strict";
+const DBKEY="boveda_signature_data_v3", PINKEY="boveda_signature_pin_v3";
 const $=id=>document.getElementById(id);
-const KEY='boveda.v3.data',PINKEY='boveda.v3.pin';
-const money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(Number(n)||0);
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const dateLabel=s=>new Date(s+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'});
-const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
-const digitsOnly=v=>String(v??'').replace(/\D/g,'');
-const parseCOP=v=>{const d=digitsOnly(v);return d?Number(d):0};
-const formatCOPInput=v=>{const d=digitsOnly(v).slice(0,15);return d?d.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):''};
-function bindCOPInput(id){const el=$(id);if(!el)return;el.addEventListener('input',()=>{const pos=el.selectionStart;const before=el.value;const formatted=formatCOPInput(before);el.value=formatted;try{el.setSelectionRange(formatted.length,formatted.length)}catch(e){}});el.addEventListener('blur',()=>{el.value=formatCOPInput(el.value)})}
-
-const defaults=()=>({owner:'MI BÓVEDA',transactions:[],goals:[]});
-let data=load(),pinHash=safeGet(PINKEY),pinMode=pinHash?'enter':'create',pinEntry='',firstPin='',pinChanging=false,pinBusy=false,txType='out',txFilter='all',toastTimer;
-function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x||!Array.isArray(x.transactions)||!Array.isArray(x.goals))return defaults();const transactions=x.transactions.filter(t=>t&&typeof t.id==='string'&&['in','out'].includes(t.type)&&Number.isSafeInteger(t.amount)&&t.amount>0&&typeof t.note==='string'&&typeof t.category==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)).map(t=>({...t,created:Number(t.created)||0}));const goals=x.goals.filter(g=>g&&typeof g.id==='string'&&typeof g.name==='string'&&Number.isSafeInteger(g.target)&&g.target>0&&Number.isSafeInteger(g.saved)&&g.saved>=0);return{owner:String(x.owner||'MI BÓVEDA').slice(0,28),transactions,goals}}catch(e){return defaults()}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){toast('No se pudo guardar. Revisa el espacio disponible del navegador.');return false}}
-function toast(s){const t=$('toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),2400)}
-async function hashPin(pin){const bytes=new TextEncoder().encode('boveda-local-v3:'+pin);try{if(globalThis.crypto?.subtle){const h=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(e){}return 'fallback-'+btoa(pin)}
-function pinUI(){
- $('lockHeading').textContent=pinMode==='create'?'Crea tu código de acceso':pinMode==='confirm'?'Confirma tu código':'Ingresa tu código';
- $('lockSub').textContent=pinMode==='create'?(pinChanging?'Elige tu nuevo PIN de 4 dígitos.':'La primera vez configura un PIN de 4 dígitos.'):pinMode==='confirm'?'Escribe de nuevo el mismo PIN para confirmarlo.':pinChanging?'Confirma tu PIN actual para cambiarlo.':'Escribe tu PIN para abrir tu bóveda.';
- $('pinInput').value=pinEntry;
- $('pinDots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('filled',i<pinEntry.length));
- $('pinError').textContent=$('pinError').textContent||'';
- $('pinContinue').textContent=pinMode==='confirm'?'Confirmar código':pinMode==='create'?'Crear código':'Continuar';
-}
-function pinPress(k){
- if(k==='del'){pinEntry=pinEntry.slice(0,-1)}else if(pinEntry.length<4){pinEntry+=k}
- $('pinInput').value=pinEntry;pinUI();
-}
-$('pinInput').addEventListener('input',e=>{pinEntry=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=pinEntry;pinUI()});
-async function pinSubmit(){
- if(pinBusy)return;
- if(!/^\d{4}$/.test(pinEntry)){$('pinError').textContent='Escribe los 4 dígitos para continuar.';return}
- pinBusy=true;$('pinContinue').disabled=true;
- const entered=pinEntry;pinEntry='';$('pinError').textContent='';
- if(pinMode==='enter'){
-  if(await hashPin(entered)===pinHash){
-   if(pinChanging){pinMode='create';firstPin='';pinBusy=false;$('pinContinue').disabled=false;pinUI();return}
-   openApp();
-  }else{$('pinError').textContent='Código incorrecto. Inténtalo de nuevo.';pinUI()}
-  pinBusy=false;$('pinContinue').disabled=false;return;
- }
- if(pinMode==='create'){firstPin=entered;pinMode='confirm';pinBusy=false;$('pinContinue').disabled=false;pinUI();return}
- if(entered===firstPin){
-  const newHash=await hashPin(entered);
-  try{localStorage.setItem(PINKEY,newHash);pinHash=newHash}catch(e){$('pinError').textContent='No se pudo guardar el PIN en este navegador.';pinBusy=false;$('pinContinue').disabled=false;pinUI();return}
-  const wasChanging=pinChanging;pinChanging=false;pinBusy=false;$('pinContinue').disabled=false;openApp();toast(wasChanging?'PIN actualizado':'Bóveda lista');
- }else{firstPin='';pinMode='create';pinBusy=false;$('pinContinue').disabled=false;$('pinError').textContent='Los códigos no coinciden. Crea uno nuevo.';pinUI()}
-}
-$('pinContinue').addEventListener('click',pinSubmit);
-$('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')pinSubmit()});
-const keypad=$('keypad');['1','2','3','4','5','6','7','8','9','del','0',''].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k==='del'?'⌫':k;b.setAttribute('aria-label',k==='del'?'Borrar último dígito':k||'');if(k)b.addEventListener('click',()=>pinPress(k));else b.style.visibility='hidden';keypad.append(b)});
-function openApp(){$('lockScreen').classList.add('hidden');$('app').classList.remove('hidden');$('bottomNav').classList.remove('hidden');$('todayLabel').textContent=new Date().toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'});renderAll();showTab('home')}
-function lockApp(){pinEntry='';pinMode='enter';pinBusy=false;$('pinContinue').disabled=false;$('pinError').textContent='';$('app').classList.add('hidden');$('bottomNav').classList.add('hidden');$('lockScreen').classList.remove('hidden');pinUI()}
-function showTab(name){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.id==='tab-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));window.scrollTo({top:0,behavior:'smooth'})}
-window.showTab=showTab;
-$('bottomNav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)showTab(b.dataset.tab)});
-$('lockBtn').addEventListener('click',lockApp);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!$('app').classList.contains('hidden'))lockApp()});
-function sums(){let inc=0,out=0;data.transactions.forEach(t=>{if(t.type==='in')inc+=t.amount;else if(t.type==='out')out+=t.amount});const net=inc-out,allocated=data.goals.reduce((a,g)=>a+(Number(g.saved)||0),0);return{inc,out,net,allocated,balance:net-allocated}}
-function renderHome(){const s=sums();$('balance').textContent=money(s.balance);$('incomeTotal').textContent=money(s.inc);$('expenseTotal').textContent=money(s.out);$('cardOwner').textContent=(data.owner||'MI BÓVEDA').toUpperCase();const now=new Date(),month=data.transactions.filter(t=>{const d=new Date(t.date+'T12:00:00');return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()});const mi=month.filter(t=>t.type==='in').reduce((a,t)=>a+t.amount,0),mo=month.filter(t=>t.type==='out').reduce((a,t)=>a+t.amount,0);$('monthBalance').textContent=money(mi-mo);$('monthCaption').textContent=`${money(mi)} ingresados · ${money(mo)} gastados este mes`;const active=data.goals.filter(g=>g.saved<g.target);$('goalCount').textContent=`${active.length} activas`;const hg=$('homeGoals');hg.innerHTML='';if(!data.goals.length)hg.innerHTML='<div class="empty">Todavía no tienes metas. Crea la primera.</div>';else data.goals.slice(0,2).forEach(g=>{const p=Math.min(100,Math.round(g.saved/g.target*100));const d=document.createElement('div');d.innerHTML=`<div class="goal-top"><div><div class="goal-title">${esc(g.name)}</div><div class="goal-meta">${money(g.saved)} de ${money(g.target)}</div></div><b class="green">${p}%</b></div><div class="progress"><span style="width:${p}%"></span></div>`;hg.append(d)});renderTransactions($('recentList'),data.transactions.slice().sort(sortTx).slice(0,4),false)}
-function sortTx(a,b){return b.date.localeCompare(a.date)||b.created-a.created}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderTransactions(root,rows,actions=true){root.innerHTML='';if(!rows.length){root.innerHTML='<div class="empty">Aún no hay movimientos registrados.</div>';return}rows.forEach(t=>{const div=document.createElement('div');div.className='transaction';const sign=t.type==='in'?'+':'−';div.innerHTML=`<div class="tx-icon">${t.type==='in'?'↙':'↗'}</div><div class="tx-main"><div class="tx-title">${esc(t.note)}</div><div class="tx-meta">${esc(t.category)} · ${dateLabel(t.date)}${t.receipt?' · 📎 Comprobante':''}</div></div>${t.receipt?`<button class="receipt-open" data-receipt="${t.id}" aria-label="Ver comprobante">${t.receiptMime==='application/pdf'?'<span class="receipt-thumb" style="display:grid;place-items:center;background:#251d10;color:#f0d58c">PDF</span>':`<img class="receipt-thumb" src="${t.receipt}" alt="Comprobante">`}</button>`:''}<div class="tx-amount ${t.type==='in'?'green':'red'}">${sign}${money(t.amount)}</div>${actions?`<button class="icon-btn delete-tx" data-id="${t.id}" title="Eliminar" aria-label="Eliminar">×</button>`:''}`;root.append(div)})}
-function categories(){const list=txType==='in'?['Trabajo','Ventas','Regalos','Mesada','Otros']:['Comida','Transporte','Entretenimiento','Compras','Estudio','Salud','Hogar','Otros'];$('txCategory').innerHTML=list.map(x=>`<option>${x}</option>`).join('')}
-function setType(t){txType=t;$('expenseType').classList.toggle('active',t==='out');$('incomeType').classList.toggle('active',t==='in');$('saveTx').textContent=t==='out'?'Guardar gasto':'Guardar ingreso';categories()}
-$('expenseType').onclick=()=>setType('out');$('incomeType').onclick=()=>setType('in');
-$('txDate').value=today();categories();
-['txAmount','goalTarget','goalInitial'].forEach(bindCOPInput);
-$('quickAmounts').addEventListener('click',e=>{const b=e.target.closest('button[data-amount]');if(!b)return;$('txAmount').value=formatCOPInput(b.dataset.amount);$('txAmount').focus()});
-
-$('txReceipt').addEventListener('change',async e=>{
- const f=e.target.files?.[0];$('txReceipt').dataset.compressed='';$('txReceipt').dataset.mime='';$('txReceipt').dataset.filename='';$('receiptPreview').classList.add('hidden');$('receiptPreview').innerHTML='';
- if(!f)return;
- const readFile=file=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
- try{
-  if(f.type.startsWith('image/')){
-   if(f.size>10*1024*1024)throw Error('La imagen debe pesar menos de 10 MB.');
-   const dataUrl=await readFile(f);
-   const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=dataUrl});
-   const scale=Math.min(1,1300/Math.max(img.width,img.height));
-   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
-   canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-   const compressed=canvas.toDataURL('image/jpeg',.68);
-   $('txReceipt').dataset.compressed=compressed;$('txReceipt').dataset.mime='image/jpeg';$('txReceipt').dataset.filename=f.name;
-   $('receiptPreview').innerHTML='<img alt="Vista previa del comprobante" src="'+compressed+'"><div>Imagen lista: '+esc(f.name)+'</div>';
-  }else if(f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf')){
-   if(f.size>2*1024*1024)throw Error('El PDF debe pesar máximo 2 MB para poder guardarlo en este navegador.');
-   const fileData=await readFile(f);$('txReceipt').dataset.compressed=fileData;$('txReceipt').dataset.mime='application/pdf';$('txReceipt').dataset.filename=f.name;
-   $('receiptPreview').innerHTML='<div style="font-size:28px">▤</div><strong>'+esc(f.name)+'</strong><div>PDF listo para adjuntar · '+(f.size/1024).toFixed(0)+' KB</div>';
-  }else{throw Error('Elige una imagen o un archivo PDF.')}
-  $('receiptPreview').classList.remove('hidden');
- }catch(err){toast(err.message||'No se pudo leer el archivo.');e.target.value=''}
-});
-$('txForm').addEventListener('submit',e=>{e.preventDefault();const amount=parseCOP($('txAmount').value),note=$('txNote').value.trim(),date=$('txDate').value;if(!Number.isSafeInteger(amount)||amount<=0||amount>999999999999){toast('Escribe una cantidad válida.');return}if(!note){toast('Escribe una descripción.');return}if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)){toast('Selecciona una fecha válida.');return}const receipt=$('txReceipt').dataset.compressed||'',receiptMime=$('txReceipt').dataset.mime||'',receiptName=$('txReceipt').dataset.filename||'';data.transactions.push({id:uid(),type:txType,amount,note,category:$('txCategory').value,date,created:Date.now(),receipt,receiptMime,receiptName});if(!save()){data.transactions.pop();return}$('txForm').reset();$('txReceipt').dataset.compressed='';$('txReceipt').dataset.mime='';$('txReceipt').dataset.filename='';$('receiptPreview').innerHTML='';$('receiptPreview').classList.add('hidden');$('txDate').value=today();setType(txType);renderAll();toast('Movimiento guardado')});
-$('txFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;txFilter=b.dataset.filter;$('txFilters').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderAll()});
-$('allTransactions').addEventListener('click',e=>{const receipt=e.target.closest('[data-receipt]');if(receipt){const tx=data.transactions.find(t=>t.id===receipt.dataset.receipt);if(tx?.receipt){const w=window.open();if(w){if(tx.receiptMime==='application/pdf'){w.location.href=tx.receipt}else{w.document.write('<title>Comprobante BÓVEDA</title><img style="max-width:100%;height:auto;display:block;margin:auto" src="'+tx.receipt+'">');w.document.close()}}}return}const b=e.target.closest('.delete-tx');if(!b)return;if(confirm('¿Eliminar este movimiento?')){data.transactions=data.transactions.filter(t=>t.id!==b.dataset.id);save();renderAll();toast('Movimiento eliminado')}});
-function renderActivity(){const rows=data.transactions.slice().sort(sortTx).filter(t=>txFilter==='all'||t.type===txFilter);$('txCount').textContent=`${rows.length} registros`;renderTransactions($('allTransactions'),rows,true)}
-function renderReceiptArchive(){
- const rows=data.transactions.filter(t=>t.receipt).slice().sort(sortTx);
- $('receiptCount').textContent=`${rows.length} archivos`;
- const root=$('receiptArchive');root.innerHTML='';
- if(!rows.length){root.innerHTML='<div class="empty">Todavía no has adjuntado comprobantes. Al registrar un movimiento, puedes elegir una foto de tu galería o un PDF.</div>';return}
- rows.forEach(t=>{const item=document.createElement('div');item.className='transaction';item.innerHTML=`<div class="tx-icon">${t.receiptMime==='application/pdf'?'▤':'▧'}</div><div class="tx-main"><div class="tx-title">${esc(t.receiptName||'Comprobante')}</div><div class="tx-meta">${esc(t.note)} · ${dateLabel(t.date)} · ${t.type==='in'?'Ingreso':'Gasto'}</div></div><button class="secondary receipt-open" data-receipt="${t.id}">Abrir</button>`;root.append(item)})
-}
-$('receiptArchive').addEventListener('click',e=>{const b=e.target.closest('[data-receipt]');if(!b)return;const tx=data.transactions.find(t=>t.id===b.dataset.receipt);if(!tx?.receipt)return;const w=window.open();if(w){if(tx.receiptMime==='application/pdf')w.location.href=tx.receipt;else{w.document.write('<title>Comprobante BÓVEDA</title><img style="max-width:100%;height:auto;display:block;margin:auto" src="'+tx.receipt+'">');w.document.close()}}});
-
-function renderGoals(){const root=$('goalsList');root.innerHTML='';$('goalsCountFull').textContent=`${data.goals.length} metas`;if(!data.goals.length){root.innerHTML='<div class="panel empty">Aún no tienes metas. Crea una arriba para empezar.</div>';return}data.goals.forEach(g=>{const p=Math.min(100,Math.round(g.saved/g.target*100)),done=g.saved>=g.target;const div=document.createElement('div');div.className='goal';div.innerHTML=`<div class="goal-top"><div><div class="goal-title">${esc(g.name)} ${done?'<span class="pill">COMPLETADA</span>':''}</div><div class="goal-meta">${money(g.saved)} ahorrados de ${money(g.target)}</div></div><b class="${done?'gold':'green'}">${p}%</b></div><div class="progress"><span style="width:${p}%"></span></div><div class="goal-meta">${done?'¡Objetivo alcanzado!':`Te faltan ${money(Math.max(0,g.target-g.saved))}`}</div><div class="goal-actions"><button class="primary add-money" data-id="${g.id}">＋ Añadir ahorro</button><button class="secondary remove-money" data-id="${g.id}">Retirar</button><button class="danger delete-goal" data-id="${g.id}">Eliminar</button></div>`;root.append(div)})}
-$('goalForm').addEventListener('submit',e=>{e.preventDefault();const target=parseCOP($('goalTarget').value),initial=parseCOP($('goalInitial').value),name=$('goalName').value.trim();if(!name||!Number.isSafeInteger(target)||target<=0||!Number.isSafeInteger(initial)||initial<0){toast('Revisa los datos de tu meta.');return}if(initial>sums().balance){toast('El ahorro inicial supera tu saldo disponible.');return}data.goals.push({id:uid(),name,target,saved:initial,created:Date.now()});if(!save()){data.goals.pop();return}$('goalForm').reset();$('goalInitial').value='0';renderAll();toast('¡Nueva meta creada!')});
-$('goalsList').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const g=data.goals.find(x=>x.id===b.dataset.id);if(!g)return;if(b.classList.contains('delete-goal')){if(confirm(`¿Eliminar la meta "${g.name}"?`)){data.goals=data.goals.filter(x=>x.id!==g.id);save();renderAll()}return}const adding=b.classList.contains('add-money'),verb=adding?'añadir':'retirar',raw=prompt(`¿Cuánto deseas ${verb} ${adding?'a':'de'} "${g.name}"? (COP)`);if(raw===null)return;const amount=Math.floor(Number(raw));if(!Number.isSafeInteger(amount)||amount<=0){toast('Cantidad no válida.');return}if(!adding&&amount>g.saved){toast('No puedes retirar más de lo que has ahorrado en esta meta.');return}if(adding&&amount>sums().balance){toast('No tienes suficiente saldo disponible para asignar esa cantidad.');return}const oldSaved=g.saved;g.saved+=adding?amount:-amount;if(!save()){g.saved=oldSaved;return}renderAll();toast(adding?'Ahorro añadido':'Retiro registrado')});
-function renderInsights(){const s=sums();$('insBalance').textContent=money(s.balance);$('insSavings').textContent=money(data.goals.reduce((a,g)=>a+g.saved,0));$('insCount').textContent=data.transactions.length;$('insDone').textContent=data.goals.filter(g=>g.saved>=g.target).length;const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=todayKey(d);const rows=data.transactions.filter(t=>t.date===key);days.push({label:d.toLocaleDateString('es-CO',{weekday:'short'}).replace('.',''),inc:rows.filter(t=>t.type==='in').reduce((a,t)=>a+t.amount,0),out:rows.filter(t=>t.type==='out').reduce((a,t)=>a+t.amount,0)})}const max=Math.max(1,...days.flatMap(d=>[d.inc,d.out]));$('weekChart').innerHTML=days.map(d=>`<div class="bar-group"><div class="bar in" style="height:${Math.max(d.inc?3:0,d.inc/max*100)}%"></div><div class="bar out" style="height:${Math.max(d.out?3:0,d.out/max*100)}%"></div><span class="bar-label">${d.label}</span></div>`).join('');const totals={};data.transactions.filter(t=>t.type==='out').forEach(t=>totals[t.category]=(totals[t.category]||0)+t.amount);const entries=Object.entries(totals).sort((a,b)=>b[1]-a[1]);const total=entries.reduce((a,x)=>a+x[1],0);$('categoryStats').innerHTML=entries.length?entries.map(([name,val])=>`<div class="category-row"><div class="category-head"><span>${esc(name)}</span><span>${money(val)} · ${Math.round(val/total*100)}%</span></div><div class="mini-track"><span style="width:${val/total*100}%"></span></div></div>`).join(''):'<div class="empty">Todavía no hay gastos para analizar.</div>'}
-function todayKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
-function renderAll(){renderHome();renderActivity();renderGoals();renderInsights();renderReceiptArchive();$('ownerName').value=data.owner||''}
-$('saveProfile').onclick=()=>{const old=data.owner;data.owner=$('ownerName').value.trim()||'MI BÓVEDA';if(!save()){data.owner=old;return}renderAll();toast('Nombre actualizado')};
-function backup(){try{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='boveda-respaldo.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Respaldo descargado')}catch(e){toast('No se pudo crear el respaldo.')}}
-$('exportBtn').onclick=backup;$('backupBtn').onclick=backup;
-$('restoreFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5*1024*1024)throw Error();const obj=JSON.parse(await file.text());if(!obj||!Array.isArray(obj.transactions)||!Array.isArray(obj.goals)||obj.transactions.length>10000||obj.goals.length>500)throw Error();const validTx=obj.transactions.every(t=>t&&typeof t.id==='string'&&['in','out'].includes(t.type)&&Number.isSafeInteger(t.amount)&&t.amount>0&&typeof t.note==='string'&&typeof t.category==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t.date));const validGoals=obj.goals.every(g=>g&&typeof g.id==='string'&&typeof g.name==='string'&&Number.isSafeInteger(g.target)&&g.target>0&&Number.isSafeInteger(g.saved)&&g.saved>=0);if(!validTx||!validGoals)throw Error();if(!confirm('Restaurar este respaldo reemplazará los datos actuales. ¿Continuar?'))return;const previous=data;data={owner:String(obj.owner||'MI BÓVEDA').slice(0,28),transactions:obj.transactions,goals:obj.goals};if(!save()){data=previous;return}renderAll();toast('Respaldo restaurado')}catch(err){toast('El archivo no parece ser un respaldo válido.')}e.target.value=''});
-$('deleteAll').onclick=()=>{if(confirm('¿Seguro que quieres borrar TODOS los movimientos y metas? Esta acción no se puede deshacer.')){data.transactions=[];data.goals=[];save();renderAll();toast('Datos eliminados')}};
-$('changePin').onclick=()=>{pinChanging=true;pinMode='enter';pinEntry='';firstPin='';$('pinError').textContent='Ingresa tu PIN actual para cambiarlo.';$('app').classList.add('hidden');$('bottomNav').classList.add('hidden');$('lockScreen').classList.remove('hidden');pinUI()};
-pinUI();
-})();
+const money=n=>"$ "+Math.round(Number(n)||0).toLocaleString("es-CO");
+const num=v=>Number(String(v??"").replace(/[^\d]/g,""))||0;
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dateFmt=s=>{if(!s)return"—";let d=new Date(s+"T12:00:00");return d.toLocaleDateString("es-CO",{day:"2-digit",month:"short",year:"numeric"})};
+const monthKey=s=>(s||"").slice(0,7);
+let data={movements:[],goals:[],budgets:[],files:[],profile:"MI BÓVEDA"};
+let calendarDate=new Date(),selectedDate=today(),pinEntry="",pinStage="login",firstPin="",pinChangeMode=false,toastTimer;
+function load(){try{let raw=localStorage.getItem(DBKEY);if(raw){let x=JSON.parse(raw);data={...data,...x};}}catch(e){console.warn(e)}}
+function save(){try{localStorage.setItem(DBKEY,JSON.stringify(data));return true}catch(e){showToast("No se pudo guardar: el almacenamiento del navegador está lleno.");return false}}
+function showToast(msg){let t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+function navigate(name){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$("view-"+name).classList.add("active");document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("crumbName").textContent=({home:"INICIO",movements:"MOVIMIENTOS",goals:"METAS",stats:"ESTADÍSTICAS",files:"ARCHIVOS",calendar:"CALENDARIO",budgets:"PRESUPUESTOS",settings:"AJUSTES"})[name]||name.toUpperCase();window.scrollTo({top:0,behavior:"smooth"});renderAll();if(name==="calendar")renderCalendar()}
+function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBackdrop").classList.add("open")}
+function closeModal(){$("modalBackdrop").classList.remove("open")}
+function formatThousands(input){let digits=input.value.replace(/\D/g,"");input.value=digits?Number(digits).toLocaleString("es-CO"): "";let pos=input.value.length;try{input.setSelectionRange(pos,pos)}catch(e){}}
+function amountField(id,label="Importe (COP)",value=""){return `<div class="field wide"><label>${label}</label><input id="${id}" inputmode="numeric" autocomplete="off" placeholder="Ej. 80.000" value="${value?Number(value).toLocaleString("es-CO"):""}" oninput="formatThousands(this)" required></div>`}
+function openMovement(editId=null){let m=editId?data.movements.find(x=>x.id===editId):null;openModal(m?"Editar movimiento":"Registrar movimiento",`
+<form id="movementForm" onsubmit="submitMovement(event,'${editId||""}')"><div class="form-grid">
+<div class="field"><label>Tipo</label><select id="mType"><option value="income" ${m?.type==="income"?"selected":""}>Ingreso</option><option value="expense" ${m?.type==="expense"?"selected":""}>Gasto</option></select></div>
+<div class="field"><label>Fecha</label><input id="mDate" type="date" value="${m?.date||today()}" required></div>
+<div class="field wide"><label>Concepto</label><input id="mTitle" maxlength="70" placeholder="Ej. Pago, transporte, venta..." value="${esc(m?.title||"")}" required></div>
+<div class="field"><label>Categoría</label><select id="mCategory">${["Salario","Ventas","Regalo","Alimentación","Transporte","Hogar","Educación","Entretenimiento","Salud","Compras","Servicios","Ahorro","Otros"].map(c=>`<option ${m?.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
+${amountField("mAmount","Importe (COP)",m?.amount)}
+<div class="field wide"><label>Notas (opcional)</label><textarea id="mNote" maxlength="300" placeholder="Añade un detalle...">${esc(m?.note||"")}</textarea></div>
+<div class="field wide"><label>Adjuntar comprobante desde tus archivos (opcional)</label><input id="mFiles" type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt" multiple><span class="mini">Puedes seleccionar fotos de tu galería o documentos. No se activa la cámara.</span></div>
+</div><div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary" type="submit">Guardar movimiento</button></div></form>`)}
+async function submitMovement(e,id){e.preventDefault();let amount=num($("mAmount").value);if(!amount){showToast("Escribe un importe válido.");return}let files=await readFiles($("mFiles").files);let old=id?data.movements.find(x=>x.id===id):null;let m={id:id||uid(),type:$("mType").value,date:$("mDate").value,title:$("mTitle").value.trim(),category:$("mCategory").value,amount,note:$("mNote").value.trim(),files:files.length?files:(old?.files||[]),created:old?.created||Date.now()};if(old)Object.assign(old,m);else data.movements.unshift(m);if(save()){closeModal();renderAll();showToast(id?"Movimiento actualizado":"Movimiento guardado correctamente")}}
+function deleteMovement(id){confirmBox("¿Eliminar este movimiento?","El registro se quitará de tus estadísticas y calendario.",()=>{data.movements=data.movements.filter(x=>x.id!==id);save();renderAll();showToast("Movimiento eliminado")})}
+function renderMovements(){let q=($("movementSearch")?.value||"").toLowerCase(),type=$("movementType")?.value||"all",month=$("movementMonth")?.value||"all";let months=[...new Set(data.movements.map(x=>monthKey(x.date)))].sort().reverse();if($("movementMonth")){let sel=$("movementMonth"),v=sel.value;sel.innerHTML='<option value="all">Todos los meses</option>'+months.map(m=>`<option value="${m}">${new Date(m+"-02").toLocaleDateString("es-CO",{month:"long",year:"numeric"})}</option>`).join("");sel.value=months.includes(v)?v:"all";month=sel.value}
+let list=data.movements.filter(m=>(type==="all"||m.type===type)&&(month==="all"||monthKey(m.date)===month)&&(`${m.title} ${m.category} ${m.note}`.toLowerCase().includes(q)));$("movementRows").innerHTML=list.length?list.map(m=>`<tr><td><strong>${esc(m.title)}</strong>${m.files?.length?'<div class="mini">📎 '+m.files.length+' adjunto(s)</div>':""}</td><td>${dateFmt(m.date)}</td><td>${esc(m.category)}</td><td><span class="type-pill ${m.type==="income"?"positive":"negative"}">${m.type==="income"?"Ingreso":"Gasto"}</span></td><td class="${m.type==="income"?"positive":"negative"}">${m.type==="income"?"+":"−"} ${money(m.amount)}</td><td><button class="gold-link" onclick="openMovement('${m.id}')">Editar</button> <button class="gold-link negative" onclick="deleteMovement('${m.id}')">Borrar</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty-row">No hay movimientos que coincidan con tu búsqueda.</td></tr>'}
+function openGoal(id=null){let g=id?data.goals.find(x=>x.id===id):null;openModal(g?"Editar meta":"Crear una nueva meta",`<form onsubmit="submitGoal(event,'${id||""}')"><div class="form-grid"><div class="field wide"><label>Nombre de tu meta</label><input id="gName" maxlength="60" placeholder="Ej. Mi nueva bicicleta" value="${esc(g?.name||"")}" required></div>${amountField("gTarget","Objetivo (COP)",g?.target)}<div class="field"><label>Fecha objetivo (opcional)</label><input id="gDate" type="date" value="${g?.date||""}"></div><div class="field"><label>Color</label><select id="gColor"><option value="gold">Dorado</option><option value="green">Verde</option><option value="blue">Azul</option></select></div></div><div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary">Guardar meta</button></div></form>`)}
+function submitGoal(e,id){e.preventDefault();let target=num($("gTarget").value);if(!target){showToast("Indica un objetivo válido.");return}let g=id?data.goals.find(x=>x.id===id):null;if(g){g.name=$("gName").value.trim();g.target=target;g.date=$("gDate").value}else data.goals.push({id:uid(),name:$("gName").value.trim(),target,saved:0,date:$("gDate").value,created:Date.now()});save();closeModal();renderAll();showToast("Meta guardada")}
+function goalAction(id,action){let g=data.goals.find(x=>x.id===id);if(!g)return;let label=action==="add"?"Añadir ahorro":"Retirar ahorro";openModal(label,`<form onsubmit="submitGoalAction(event,'${id}','${action}')"><p class="muted">${esc(g.name)} · Ahorrado: <strong class="gold">${money(g.saved)}</strong></p><div class="form-grid">${amountField("gaAmount","Importe (COP)") }<div class="field wide"><label>Nota (opcional)</label><input id="gaNote" maxlength="100" placeholder="${action==="add"?"Aporte a mi meta":"Motivo del retiro"}"></div></div><div class="notice section">${action==="add"?"El aporte aumentará el progreso de esta meta.":"El retiro reducirá el ahorro de esta meta. No se registrará como gasto ordinario para evitar duplicar tus estadísticas."}</div><div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary">${label}</button></div></form>`)}
+function submitGoalAction(e,id,action){e.preventDefault();let g=data.goals.find(x=>x.id===id),v=num($("gaAmount").value);if(!v){showToast("Escribe un importe válido.");return}if(action==="remove"||action==="withdraw"){action="remove"}if(action==="add"){g.saved+=v}else{if(v>g.saved){showToast("No puedes retirar más de lo que has ahorrado.");return}g.saved-=v}g.saved=Math.max(0,g.saved);g.history=g.history||[];g.history.push({action,amount:v,date:today(),note:$("gaNote").value.trim()});save();closeModal();renderAll();showToast(action==="add"?"Ahorro añadido":"Retiro realizado correctamente")}
+function deleteGoal(id){confirmBox("¿Eliminar esta meta?","Se eliminará el objetivo y su historial de aportes y retiros.",()=>{data.goals=data.goals.filter(g=>g.id!==id);save();renderAll();showToast("Meta eliminada")})}
+function goalMarkup(g){let p=g.target?Math.min(100,g.saved/g.target*100):0;return `<div class="goal-item"><div class="goal-top"><div><div class="goal-title">${esc(g.name)}</div><div class="mini">${money(g.saved)} ahorrados de ${money(g.target)}</div></div><strong class="gold">${p.toFixed(0)}%</strong></div><div class="progress"><span style="width:${p}%"></span></div><div class="mini">${g.date?"Fecha objetivo: "+dateFmt(g.date):"Sigue avanzando a tu ritmo"} · Faltan ${money(Math.max(0,g.target-g.saved))}</div><div class="goal-actions"><button class="btn small primary" onclick="goalAction('${g.id}','add')">＋ Añadir ahorro</button><button class="btn small" onclick="goalAction('${g.id}','remove')">Retirar</button><button class="btn small" onclick="openGoal('${g.id}')">Editar</button><button class="btn small danger" onclick="deleteGoal('${g.id}')">Eliminar</button></div></div>`}
+function renderGoals(){$("goalsList").innerHTML=data.goals.length?data.goals.map(goalMarkup).join(""):'<div class="activity-empty"><div class="empty-icon">◎</div><h3>Todo gran logro empieza aquí</h3><p>Crea una meta y dale un propósito a tu ahorro.</p><button class="gold-link" onclick="openGoal()">Crear una meta　›</button></div>';$("homeGoals").innerHTML=data.goals.length?data.goals.slice(0,2).map(goalMarkup).join(""):'<div class="goal-empty"><div class="empty-icon">◎</div><h3 class="serif" style="font-size:23px;color:var(--text)">Todo gran logro empieza aquí</h3><p>Crea una meta y dale un propósito a tu ahorro.</p><button class="gold-link" onclick="openGoal()">Crear una meta　›</button></div>';$("goalCount").textContent=data.goals.length+" metas";let total=data.goals.reduce((s,g)=>s+(+g.saved||0),0);$("goalTotal").textContent=money(total);$("savingsTotal").textContent=money(total)}
+function monthMovements(){let m=today().slice(0,7);return data.movements.filter(x=>monthKey(x.date)===m)}
+function renderHome(){let list=monthMovements(),inc=list.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0),out=list.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0),allInc=data.movements.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0),allOut=data.movements.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0);$("balance").textContent=money(allInc-allOut);$("incomeMonth").textContent=money(inc);$("expenseMonth").textContent=money(out);$("monthCount").textContent=list.length;$("todayLabel").textContent=new Date().toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("cardHolder").textContent=(data.profile||"MI BÓVEDA").toUpperCase();$("recentList").innerHTML=data.movements.length?data.movements.slice().sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,5).map(m=>`<div class="settings-row"><div><strong>${esc(m.title)}</strong><div class="mini">${dateFmt(m.date)} · ${esc(m.category)}</div></div><strong class="${m.type==="income"?"positive":"negative"}">${m.type==="income"?"+":"−"}${money(m.amount)}</strong></div>`).join(""):'<div class="activity-empty"><div class="empty-icon">▣</div><h3>Tu historia comienza aquí</h3><p>Cuando registres movimientos, aparecerán en este espacio.</p><button class="gold-link" onclick="openMovement()">Registrar mi primer movimiento　›</button></div>'}
+function renderStats(){let period=$("statsPeriod")?.value||"month",now=new Date(),list=data.movements.filter(m=>period==="all"||(period==="year"&&m.date?.slice(0,4)===String(now.getFullYear()))||(period==="month"&&monthKey(m.date)===today().slice(0,7))),inc=list.filter(m=>m.type==="income").reduce((s,m)=>s+m.amount,0),out=list.filter(m=>m.type==="expense").reduce((s,m)=>s+m.amount,0);$("statsIncome").textContent=money(inc);$("statsExpense").textContent=money(out);$("statsNet").textContent=money(inc-out);let cats={};list.filter(m=>m.type==="expense").forEach(m=>cats[m.category]=(cats[m.category]||0)+m.amount);let vals=Object.entries(cats).sort((a,b)=>b[1]-a[1]);$("categoryStats").innerHTML=vals.length?vals.map(([k,v])=>`<div class="bar-row"><span>${esc(k)}</span><div class="bar-track"><span style="width:${out?100*v/out:0}%"></span></div><strong>${money(v)}</strong></div>`).join(""):'<p class="muted">Aún no hay gastos para analizar.</p>';let months=[];for(let i=5;i>=0;i--){let d=new Date(now.getFullYear(),now.getMonth()-i,1),key=d.toISOString().slice(0,7),v=data.movements.filter(m=>monthKey(m.date)===key&&m.type==="expense").reduce((s,m)=>s+m.amount,0);months.push({name:d.toLocaleDateString("es-CO",{month:"short"}),v})}let max=Math.max(1,...months.map(x=>x.v));$("monthlyStats").innerHTML=months.map(x=>`<div class="bar-row"><span>${x.name}</span><div class="bar-track"><span style="width:${100*x.v/max}%"></span></div><strong>${money(x.v)}</strong></div>`).join("")}
+function openBudget(id=null){let b=id?data.budgets.find(x=>x.id===id):null;openModal(b?"Editar presupuesto":"Crear presupuesto",`<form onsubmit="submitBudget(event,'${id||""}')"><div class="form-grid"><div class="field"><label>Categoría</label><select id="bCategory">${["Alimentación","Transporte","Hogar","Educación","Entretenimiento","Salud","Compras","Servicios","Otros"].map(c=>`<option ${b?.category===c?"selected":""}>${c}</option>`).join("")}</select></div>${amountField("bLimit","Límite mensual (COP)",b?.limit)}</div><div class="modal-actions"><button type="button" class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn primary">Guardar presupuesto</button></div></form>`)}
+function submitBudget(e,id){e.preventDefault();let v=num($("bLimit").value);if(!v){showToast("Escribe un límite válido.");return}let old=id?data.budgets.find(x=>x.id===id):null;if(old){old.category=$("bCategory").value;old.limit=v}else data.budgets.push({id:uid(),category:$("bCategory").value,limit:v});save();closeModal();renderBudgets();showToast("Presupuesto guardado")}
+function renderBudgets(){let m=monthMovements();$("budgetsList").innerHTML=data.budgets.length?data.budgets.map(b=>{let spent=m.filter(x=>x.type==="expense"&&x.category===b.category).reduce((s,x)=>s+x.amount,0),p=Math.min(100,spent/b.limit*100);return `<div class="budget-row"><div class="goal-top"><strong>${esc(b.category)}</strong><span>${money(spent)} / ${money(b.limit)}</span></div><div class="progress"><span style="width:${p}%;background:${p>=100?"linear-gradient(90deg,#9b4842,#e58a83)":""}"></span></div><div class="goal-top mini"><span>${p.toFixed(0)}% utilizado</span><span>${spent>b.limit?"Límite superado":"Disponible: "+money(b.limit-spent)}</span></div><div class="goal-actions"><button class="btn small" onclick="openBudget('${b.id}')">Editar</button><button class="btn small danger" onclick="deleteBudget('${b.id}')">Eliminar</button></div></div>`}).join(""):'<div class="activity-empty"><div class="empty-icon">▤</div><h3>Organiza tus gastos</h3><p>Crea un presupuesto para una categoría.</p><button class="gold-link" onclick="openBudget()">Crear presupuesto　›</button></div>'}
+function deleteBudget(id){confirmBox("¿Eliminar presupuesto?","El presupuesto dejará de mostrarse, pero tus movimientos seguirán guardados.",()=>{data.budgets=data.budgets.filter(x=>x.id!==id);save();renderBudgets()})}
+function renderCalendar(){let y=calendarDate.getFullYear(),m=calendarDate.getMonth(),first=new Date(y,m,1).getDay(),offset=(first+6)%7,days=new Date(y,m+1,0).getDate();$("calendarTitle").textContent=calendarDate.toLocaleDateString("es-CO",{month:"long",year:"numeric"});let names=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];let html=names.map(n=>`<div class="dayname">${n}</div>`).join("");for(let i=0;i<offset;i++)html+='<div></div>';for(let d=1;d<=days;d++){let date=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`,has=data.movements.some(x=>x.date===date);html+=`<button class="day ${date===today()?"today":""} ${date===selectedDate?"selected":""}" onclick="selectDay('${date}')"><span>${d}</span>${has?'<small class="day-mark">● Actividad</small>':"<small>　</small>"}</button>`}$("calendarGrid").innerHTML=html;renderSelectedDay()}
+function changeCalendar(n){calendarDate.setMonth(calendarDate.getMonth()+n);renderCalendar()}
+function selectDay(d){selectedDate=d;renderCalendar()}
+function renderSelectedDay(){let list=data.movements.filter(x=>x.date===selectedDate);$("selectedDay").innerHTML=`<h3 class="serif" style="font-size:23px">${dateFmt(selectedDate)}</h3>`+(list.length?list.map(m=>`<div class="settings-row"><span>${esc(m.title)} <span class="mini">· ${esc(m.category)}</span></span><strong class="${m.type==="income"?"positive":"negative"}">${m.type==="income"?"+":"−"}${money(m.amount)}</strong></div>`).join(""):'<p class="muted">No hay movimientos para mostrar en esta fecha.</p>')}
+function readFiles(fileList){return Promise.all(Array.from(fileList||[]).map(f=>new Promise(resolve=>{if(f.size>3*1024*1024){showToast("Se omitió "+f.name+": máximo 3 MB por archivo.");return resolve(null)}let r=new FileReader();r.onload=()=>resolve({id:uid(),name:f.name,type:f.type,size:f.size,data:r.result});r.onerror=()=>resolve(null);r.readAsDataURL(f)}))).then(a=>a.filter(Boolean))}
+async function uploadLibrary(files){let added=await readFiles(files);data.files.push(...added);save();renderFiles();$("libraryUpload").value="";showToast(added.length+" archivo(s) añadido(s)")}
+function renderFiles(){$("fileLibrary").innerHTML=data.files.length?data.files.map(f=>`<div class="file-tile">${f.type?.startsWith("image/")?`<img src="${f.data}" alt="${esc(f.name)}">`:'<div class="empty-icon" style="width:100%;height:120px;border-radius:9px">▤</div>'}<div class="file-name">${esc(f.name)}</div><div class="mini">${(f.size/1024).toFixed(0)} KB</div><button class="gold-link" onclick="downloadFile('${f.id}')">Abrir / descargar</button> <button class="gold-link negative" onclick="deleteFile('${f.id}')">Eliminar</button></div>`).join(""):'<div class="activity-empty" style="grid-column:1/-1"><div class="empty-icon">▤</div><h3>No hay archivos guardados</h3><p>Sube fotos de recibos o documentos desde tu dispositivo.</p><button class="gold-link" onclick="$(\'libraryUpload\').click()">Subir desde mis archivos　›</button></div>'}
+function downloadFile(id){let f=data.files.find(x=>x.id===id);if(!f)return;let a=document.createElement("a");a.href=f.data;a.download=f.name;a.target="_blank";a.click()}
+function deleteFile(id){confirmBox("¿Eliminar archivo?","Se quitará de tu biblioteca local.",()=>{data.files=data.files.filter(x=>x.id!==id);save();renderFiles()})}
+function saveProfile(){data.profile=$("profileName").value.trim()||"MI BÓVEDA";save();renderHome();showToast("Perfil actualizado")}
+function exportBackup(){let blob=new Blob([JSON.stringify({version:3,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="boveda-respaldo-"+today()+".json";a.click();URL.revokeObjectURL(url);showToast("Copia de seguridad exportada")}
+function importBackup(file){if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result),d=x.data||x;if(!Array.isArray(d.movements)||!Array.isArray(d.goals))throw Error();confirmBox("¿Importar esta copia?","Los datos actuales serán reemplazados por los de la copia seleccionada.",()=>{data={...data,...d};save();renderAll();showToast("Copia importada correctamente")})}catch(e){showToast("El archivo no parece ser una copia válida de BÓVEDA.")}};r.readAsText(file);$("restoreInput").value=""}
+function confirmBox(title,body,yes){openModal(title,`<p class="muted">${esc(body)}</p><div class="modal-actions"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn danger" id="confirmYes">Confirmar</button></div>`);$("confirmYes").onclick=()=>{closeModal();yes()}}
+function confirmReset(){confirmBox("Restablecer BÓVEDA","Se borrarán todos los movimientos, metas, presupuestos y archivos guardados en este navegador.",()=>{localStorage.removeItem(DBKEY);data={movements:[],goals:[],budgets:[],files:[],profile:"MI BÓVEDA"};renderAll();showToast("Datos locales restablecidos")})}
+function renderAll(){renderHome();renderGoals();renderMovements();renderStats();renderFiles();renderBudgets();$("profileName")&&($("profileName").value=data.profile||"")}
+function lockApp(){pinEntry="";$("lockscreen").classList.remove("hidden");pinStage="login";$("lockTitle").textContent="Acceso privado";$("lockMessage").textContent="Introduce tu PIN de cuatro dígitos.";drawPin()}
+function startPinChange(){pinChangeMode=true;pinEntry="";pinStage="verifyOld";$("lockscreen").classList.remove("hidden");$("lockTitle").textContent="Cambiar código";$("lockMessage").textContent="Confirma tu PIN actual.";drawPin()}
+function drawPin(){let dots=$("pinDots").children;Array.from(dots).forEach((d,i)=>d.classList.toggle("filled",i<pinEntry.length));$("pinPad").innerHTML=[1,2,3,4,5,6,7,8,9,"⌫",0,"C"].map(n=>`<button class="pin-key" onclick="pinKey('${n}')">${n}</button>`).join("")}
+function pinKey(k){if(k==="⌫")pinEntry=pinEntry.slice(0,-1);else if(k==="C")pinEntry="";else if(pinEntry.length<4)pinEntry+=k;drawPin();if(pinEntry.length===4)setTimeout(processPin,100)}
+function processPin(){let saved=localStorage.getItem(PINKEY);if(pinStage==="setup"){firstPin=pinEntry;pinEntry="";pinStage="confirm";$("lockTitle").textContent="Confirma tu código";$("lockMessage").textContent="Escribe de nuevo el mismo PIN.";drawPin();return}if(pinStage==="confirm"){if(pinEntry!==firstPin){pinEntry="";$("pinError").textContent="Los códigos no coinciden. Inténtalo de nuevo.";pinStage="setup";$("lockTitle").textContent="Crea tu código";drawPin();return}localStorage.setItem(PINKEY,pinEntry);pinEntry="";pinStage="login";pinChangeMode=false;$("lockscreen").classList.add("hidden");$("pinError").textContent="";showToast("PIN configurado correctamente");return}if(pinStage==="verifyOld"||pinStage==="login"){if(saved&&pinEntry===saved){pinEntry="";if(pinChangeMode){pinStage="setup";$("lockTitle").textContent="Nuevo código";$("lockMessage").textContent="Crea tu nuevo PIN de cuatro dígitos.";drawPin()}else{$("lockscreen").classList.add("hidden");$("pinError").textContent="";renderAll()}return}pinEntry="";$("pinError").textContent="Código incorrecto. Inténtalo otra vez.";drawPin()}}
+function initPin(){let p=localStorage.getItem(PINKEY);if(!p){pinStage="setup";$("lockTitle").textContent="Crea tu código";$("lockMessage").textContent="Elige un PIN de cuatro dígitos para tu acceso local."}else{pinStage="login";$("lockTitle").textContent="Acceso privado";$("lockMessage").textContent="Introduce tu PIN de cuatro dígitos."}drawPin()}
+load();initPin();renderAll();
 </script>
 </body>
 </html>
